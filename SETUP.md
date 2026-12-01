@@ -167,7 +167,7 @@ URL instead.
 python sombrero/scripts/whatsapp_check.py                    # shapes
 python sombrero/scripts/whatsapp_check.py --live             # does Meta accept the token?
 python sombrero/scripts/whatsapp_check.py --webhook https://<service>.run.app
-python sombrero/scripts/whatsapp_check.py --live --send +919493925966
+python sombrero/scripts/whatsapp_check.py --live --send +919999900001
 ```
 
 The webhook step also proves a **forged** signature is rejected — before that check passes, assume

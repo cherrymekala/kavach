@@ -9,7 +9,7 @@ from ..config import get_settings
 
 
 def to_e164(raw: str) -> str:
-    """WhatsApp sends digits only ("919493925966"); Firebase stores "+919493925966"."""
+    """WhatsApp sends digits only ("919999900001"); Firebase stores "+919999900001"."""
     digits = "".join(ch for ch in raw or "" if ch.isdigit())
     return f"+{digits}" if digits else ""
 

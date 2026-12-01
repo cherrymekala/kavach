@@ -16,7 +16,7 @@ secret is the thing that is broken.
     python sombrero/scripts/whatsapp_check.py --webhook https://sombrero-urb5ttky3q-el.a.run.app
 
     # 4. Send a real message (only works to a verified recipient, on a test number)
-    python sombrero/scripts/whatsapp_check.py --live --send +919493925966
+    python sombrero/scripts/whatsapp_check.py --live --send +919999900001
 
 Values are read through `kavach.config`, so this checks exactly what the app will see —
 including the repo-root `.env`.
