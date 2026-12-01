@@ -132,3 +132,7 @@ Feature switches live in `cloudbuild.yaml` (`_PAYMENTS_ENABLED`) and the trigger
 ## Important
 
 Kavach gives information, not legal advice. Every output says so, and the patient must check each document before they sign or send it. Use demo data only when testing: the app records whatever it is given.
+
+## License
+
+[MIT](LICENSE). Bundled Noto fonts in `sombrero/src/kavach/fonts` are under the [SIL Open Font License](sombrero/src/kavach/fonts/OFL.txt). Regulation text and Ombudsman rulings in `magellan/` are public documents from their issuing bodies and keep their original terms.
