@@ -4,6 +4,19 @@ An AI assistant that helps patients fight health-insurance claim rejections. It 
 
 Works in **India, Singapore and Malaysia**, in English plus several local languages.
 
+**Live:** [kavach.reimaginy.tech](https://kavach.reimaginy.tech) · [API docs](https://sombrero-urb5ttky3q-el.a.run.app/docs) · [Rejection patterns](https://kavach.reimaginy.tech/insights)
+
+[![CI](https://github.com/cherrymekala/kavach/actions/workflows/ci.yml/badge.svg)](https://github.com/cherrymekala/kavach/actions/workflows/ci.yml)
+[![Agent evals](https://github.com/cherrymekala/kavach/actions/workflows/agent-evals.yml/badge.svg)](https://github.com/cherrymekala/kavach/actions/workflows/agent-evals.yml)
+
+## Highlights
+
+- **Multi-agent pipeline on Gemini**: seven agents (intake → code decoder → policy rules → strategist → checker → filing → escalation), plus a Google ADK agent deployed on Vertex AI Agent Engine for Gemini Enterprise.
+- **Grounded, not generated**: 3,120 Insurance Ombudsman awards indexed in Vertex AI Search, 103 verbatim regulation sections found by tree search, and a checker that drops any argument whose quote isn't in its source.
+- **Measured**: intake passes 21/21 runs (7 cases × 3 repeats, no flaky cases) in a CI regression gate built with [agentgauge](https://github.com/cherrymekala/agentgauge) that also tracks pipeline order, tokens and latency; 171 backend tests.
+- **Real-time voice**: Ombudsman hearing rehearsal and voice intake over the Gemini Live API, with coaching scored on each answer.
+- **Production on Google Cloud**: Cloud Run, Firestore, Cloud Storage, Secret Manager, Cloud Scheduler, all in Terraform; deploys from `main` via Cloud Build.
+
 ## What it does
 
 - **Decodes the rejection.** Reads the rejection letter, maps the insurer's code to the official list, and explains it in plain words.
@@ -40,24 +53,28 @@ Each part of the system is named after a galaxy.
 | `triangulum/` | Triangulum | Terraform for Google Cloud, Firebase and secrets | Infra |
 | `magellan/` | Magellanic Clouds | Country packs (IN, SG, MY), rulings, regulation text, ingest scripts | Data |
 | `whirlpool/` | Whirlpool | Evaluation cases and scoring for the agents | Backend + Data |
-| `cartwheel/` | Cartwheel | Architecture notes and pitch material (not in git) | Everyone |
+| `pinwheel/` | Pinwheel | Cloudflare Email Worker that passes insurer replies to the API | Backend |
 
 ## Architecture
 
+```mermaid
+flowchart LR
+    web["Web app (PWA)<br/>Firebase Hosting"] --> api
+    wa["WhatsApp<br/>Meta Cloud API"] --> api
+    mail["Insurer replies<br/>Cloudflare Email Worker"] --> api
+    subgraph api["sombrero · FastAPI on Cloud Run"]
+        direction LR
+        intake --> decoder["code decoder"] --> rules["policy rules"] --> strategist --> checker --> filing --> escalation
+    end
+    api --> fs[(Firestore)]
+    api --> gcs[(Cloud Storage)]
+    api --> vs[(Vertex AI Search<br/>3,120 rulings)]
+    api --> gem["Gemini · Gemini Live"]
+    sched["Cloud Scheduler<br/>daily tick"] --> api
+    packs["magellan<br/>country packs IN · SG · MY"] --> api
 ```
-andromeda (Firebase Hosting)  ──► Firebase Auth token
-WhatsApp (Meta Cloud API)     ──► /whatsapp/webhook ─┐
-Phone line (Twilio, parked)   ──► /voice/*          ─┤
-                                                     ▼
-sombrero (Cloud Run, FastAPI)
-   orchestrator ─► intake ─► code_decoder ─► policy_rules ─► strategist ─► checker
-                    └─► filing (letter, form) ─► escalation (tracker)
-   ├── Firestore (cases, quotas)      ├── Cloud Storage (uploads, 30 days after resolution)
-   ├── Vertex AI Search (rulings)     └── Secret Manager (API keys)
-   └── Cloud Scheduler: daily /tracker/tick (deadlines, reminders)
 
-magellan ─► country packs (IN, SG, MY) and rulings loaded into Vertex AI Search
-```
+Country rules live in data, not code: adding a country means adding a pack (dispute ladder, deadlines, regulation text, forms, insurer contacts).
 
 Models (set in `cloudbuild.yaml` and `.env`, never hard-coded):
 - `gemini-3.5-flash-lite` for intake, extraction and classification
@@ -89,7 +106,7 @@ pnpm dev                               # http://localhost:5173
 ## Tests
 
 ```bash
-cd sombrero && pytest                  # backend (about 125 tests)
+cd sombrero && pytest                  # backend (171 tests)
 cd andromeda/web && pnpm test          # frontend
 python whirlpool/run_evals.py          # intake accuracy on the sample cases
 python whirlpool/run_evals.py --full   # full pipeline: strength verdicts
@@ -110,7 +127,7 @@ Feature switches live in `cloudbuild.yaml` (`_PAYMENTS_ENABLED`) and the trigger
 
 - [`SETUP.md`](SETUP.md): local setup, deploy, WhatsApp, payments, each with a check
 - [`sombrero/README.md`](sombrero/README.md): backend details and scripts
-- [`spec.md`](spec.md), [`spec-frontend.md`](spec-frontend.md): product and frontend specs (local notes)
+- [`whirlpool/README.md`](whirlpool/README.md), [`whirlpool/gauge/README.md`](whirlpool/gauge/README.md): evals and regression gates
 
 ## Important
 
