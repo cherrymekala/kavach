@@ -1,7 +1,7 @@
 # Firebase for the web app (andromeda/web): project, web app, phone sign-in, hosting site.
 
 variable "auth_test_phone_numbers" {
-  description = "Fictional numbers that sign in with a fixed code and never send an SMS (demo/judging)."
+  description = "Fictional numbers that sign in with a fixed code and never send an SMS (demos and testing)."
   type        = map(string)
   default = {
     "+919999900001" = "123456"

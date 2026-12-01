@@ -15,7 +15,7 @@ import httpx
 from ..config import get_settings
 from ..models import Case
 
-# Smallest currency unit (paise / cents / sen). Within the ₹299–499 / S$29–49 pitch range.
+# Prices in the smallest currency unit (paise / cents / sen).
 PRICES = {"IN": ("INR", 39900), "SG": ("SGD", 3900), "MY": ("MYR", 9900)}
 PRODUCT = "Kavach appeal pack"
 STRIPE_TOLERANCE = 300  # seconds between Stripe signing a webhook and us receiving it
