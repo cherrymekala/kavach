@@ -267,3 +267,11 @@ resource "google_secret_manager_secret" "mail" {
   }
   depends_on = [google_project_service.apis]
 }
+
+# Kavach agent on Vertex AI Agent Engine (Gemini Enterprise): its service agent searches the
+# rulings index (sombrero/src/kavach/agents/adk_agent.py → tools/rulings.py).
+resource "google_project_iam_member" "agent_engine_rulings" {
+  project = var.project_id
+  role    = "roles/discoveryengine.viewer"
+  member  = "serviceAccount:service-${data.google_project.this.number}@gcp-sa-aiplatform-re.iam.gserviceaccount.com"
+}

@@ -12,6 +12,9 @@ def _dir() -> Path:
     packs = Path(get_settings().packs_dir)
     if not packs.is_absolute() and not packs.exists():
         packs = REPO_ROOT / packs
+    if not packs.exists():
+        # Agent Engine bundle: the packs ship inside the package (scripts/deploy_agent_engine.py).
+        packs = Path(__file__).resolve().parents[1] / "packs"
     return packs
 
 

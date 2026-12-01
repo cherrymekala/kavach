@@ -76,3 +76,7 @@ Thumbs.db
 # ── Source data (public PDFs with personal names; never commit) ──
 magellan/sources/
 whirlpool/private/
+
+# Agent Engine deploy env + deployed resource id (local)
+.venv-deploy/
+sombrero/scripts/agent_engine.json
