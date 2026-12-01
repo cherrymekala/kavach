@@ -11,7 +11,7 @@ writes it to the repo-root `.env`, and proves it works.
     python sombrero/scripts/whatsapp_connect.py --id 987654321098765
 
     # also send a real message to prove it end to end
-    python sombrero/scripts/whatsapp_connect.py --id 123456789012345 --send +919493925966
+    python sombrero/scripts/whatsapp_connect.py --id 123456789012345 --send +919999900001
 
 Reads WHATSAPP_ACCESS_TOKEN and WHATSAPP_APP_SECRET from the repo-root `.env` (or the
 environment). Nothing is sent unless you pass --send.

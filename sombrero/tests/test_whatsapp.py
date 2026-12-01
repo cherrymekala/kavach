@@ -22,7 +22,7 @@ from kavach.tools import accounts, store
 from kavach.tools import whatsapp as wa
 
 SECRET = "app-secret"
-SENDER = "919493925966"  # +91 …: India
+SENDER = "919999900001"  # +91 …: India
 
 
 @pytest.fixture
@@ -164,8 +164,8 @@ def test_unknown_number_is_asked_to_sign_in_first(cfg, sent, monkeypatch):
 
 
 def test_whatsapp_digits_become_an_e164_number():
-    assert accounts.to_e164("919493925966") == "+919493925966"
-    assert accounts.to_e164("+91 94939 25966") == "+919493925966"
+    assert accounts.to_e164("919999900001") == "+919999900001"
+    assert accounts.to_e164("+91 99999 00001") == "+919999900001"
     assert accounts.to_e164("") == ""
 
 

@@ -48,7 +48,7 @@ describe('payForPack', () => {
   it('opens Razorpay and only resolves once the server has verified the signature', async () => {
     fetchMock.mockResolvedValueOnce(RZP).mockResolvedValueOnce(CASE)
 
-    const paying = payForPack('c1', '+919493925966')
+    const paying = payForPack('c1', '+919999900001')
     await vi.waitFor(() => expect(FakeRazorpay.last).not.toBeNull())
 
     // The order we asked the backend to create, with the patient's number prefilled.
@@ -58,7 +58,7 @@ describe('payForPack', () => {
       order_id: 'order_1',
       amount: 39900,
       currency: 'INR',
-      prefill: { contact: '+919493925966' },
+      prefill: { contact: '+919999900001' },
     })
 
     // What checkout.js hands back on success. The case is only ours after the POST below.

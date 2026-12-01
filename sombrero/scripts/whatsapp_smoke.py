@@ -42,7 +42,7 @@ from kavach.tools import store
 from kavach.tools import whatsapp as wa
 
 SECRET = os.environ["WHATSAPP_APP_SECRET"]
-SENDER = "919493925966"  # what Meta sends: digits, no leading +
+SENDER = "919999900001"  # what Meta sends: digits, no leading +
 client = TestClient(app)
 failures = []
 
