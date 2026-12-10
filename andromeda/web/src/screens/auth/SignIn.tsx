@@ -84,11 +84,8 @@ export function SignIn() {
           <KavachPlates size={240} className="hidden xl:block" />
         </div>
 
-        <p className="text-xs text-muted-foreground">
-          {t('auth.privacy')}{' '}
-          <Link to="/check" className="font-semibold text-brand underline">{t('check.link')}</Link>{' '}
-          <a href="/guides" className="font-semibold text-brand underline">{t('guides.link')}</a>
-        </p>
+        {/* Spacer keeps the pitch centred; the privacy note and links already sit beside the form. */}
+        <span aria-hidden />
       </div>
 
       {/* Form panel */}

@@ -29,11 +29,21 @@ def test_no_reply_moves_case_up_the_ladder_then_reminds_at_the_last_step():
     assert not escalation.tick(case, _at(2026, 7, 5))  # 11 days to go: nothing yet
     assert escalation.tick(case, _at(2026, 7, 17))
     assert case.escalation_step == 1 and case.status == CaseStatus.ESCALATED
-    assert "Bima Bharosa" in case.events[-1].text
+    assert "Your Bima Bharosa online complaint is ready" in case.events[-1].text
+    assert "for Bima Bharosa complaint" not in case.events[-1].text  # step name not repeated
 
     escalation.mark_filed(case, FiledRequest(filed_on=date(2026, 7, 18), step=2), _at(2026, 7, 18))
     assert escalation.tick(case, _at(2026, 10, 20))  # 90 days with no Ombudsman decision
     assert case.escalation_step == 2 and case.events[-1].kind == "reminder"
+
+
+def test_escalation_names_the_dispute_body_only_when_the_form_does_not():
+    assert escalation._form_for(
+        {"step": "Bima Bharosa complaint", "form": "Bima Bharosa online complaint"}
+    ) == ("Bima Bharosa online complaint")
+    assert escalation._form_for({"step": "Insurance Ombudsman", "form": "Annexure VI-A"}) == (
+        "Annexure VI-A for Insurance Ombudsman"
+    )
 
 
 def test_paid_reply_resolves_and_partial_reply_escalates():

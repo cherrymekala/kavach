@@ -67,11 +67,11 @@ export function OutcomePanel({ caseId, kase }: { caseId: string; kase: Case }) {
       <div className="flex flex-col gap-3">
         <h3 className="text-xl font-extrabold tracking-tight">{t('outcome.download')}</h3>
         <div className="flex flex-wrap gap-2">
-          <Button variant="outline" onClick={() => handleDownload(`/cases/${caseId}/letter.pdf`, 'appeal-letter.pdf')}>
+          <Button onClick={() => handleDownload(`/cases/${caseId}/letter.pdf`, 'appeal-letter.pdf')}>
             <DownloadIcon className="size-4" aria-hidden />
             {t('letter.title')}
           </Button>
-          <Button variant="outline" onClick={() => handleDownload(`/cases/${caseId}/filing.pdf`, 'filing-pack.pdf')}>
+          <Button onClick={() => handleDownload(`/cases/${caseId}/filing.pdf`, 'filing-pack.pdf')}>
             <DownloadIcon className="size-4" aria-hidden />
             {t('filing.pack')}
           </Button>
@@ -80,10 +80,14 @@ export function OutcomePanel({ caseId, kase }: { caseId: string; kase: Case }) {
       </div>
 
       {isOwner ? (
-        <div className="flex flex-col gap-3 rounded-lg border border-destructive/30 bg-destructive/5 p-5">
-          <h3 className="text-xl font-extrabold tracking-tight text-destructive">{t('outcome.deleteTitle')}</h3>
+        // Downloading comes first; deleting stays clearly destructive but quieter (it is confirmed in a dialog).
+        <div className="flex flex-col gap-3 border-t border-rule/60 pt-6">
           <p className="text-sm text-muted-foreground">{t('outcome.deleteSub')}</p>
-          <Button variant="destructive" className="self-start" onClick={() => setConfirmOpen(true)}>
+          <Button
+            variant="outline"
+            className="self-start border-destructive/40 text-destructive hover:bg-destructive/5 hover:text-destructive"
+            onClick={() => setConfirmOpen(true)}
+          >
             <Trash2Icon className="size-4" aria-hidden />
             {t('outcome.delete')}
           </Button>

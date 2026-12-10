@@ -37,7 +37,7 @@ if (import.meta.env.DEV) {
       next_deadline: null,
       events: [
         { at: '2026-09-02T09:00:00Z', kind: 'filed', step: 0, text: 'Filed with Insurer grievance cell on 02 Sep 2026. Reply due by 17 Sep 2026.' },
-        { at: '2026-09-18T03:30:00Z', kind: 'escalated', step: 1, text: 'No reply from Insurer grievance cell within 15 days. Your Bima Bharosa online complaint for Bima Bharosa complaint is ready to review and file.' },
+        { at: '2026-09-18T03:30:00Z', kind: 'escalated', step: 1, text: 'No reply from Insurer grievance cell within 15 days. Your Bima Bharosa online complaint is ready to review and file.' },
         { at: '2026-09-20T10:00:00Z', kind: 'rehearsal', step: 1, text: 'Hearing rehearsal: average score 3.4/5.' },
       ],
     },

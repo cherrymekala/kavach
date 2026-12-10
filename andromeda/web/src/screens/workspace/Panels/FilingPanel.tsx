@@ -107,7 +107,7 @@ export function FilingPanel({
 
         <div className="flex flex-col gap-3 rounded-[24px] bg-card p-5">
           <div className="flex items-center justify-between">
-            <h3 className="text-base font-extrabold tracking-tight">{t('filing.pack')}</h3>
+            <h3 className="text-base font-extrabold tracking-tight">{t('filing.download')}</h3>
             <Button
               size="sm"
               variant="outline"
@@ -116,7 +116,7 @@ export function FilingPanel({
               onClick={handleDownload}
             >
               <DownloadIcon className="size-4" aria-hidden />
-              {t('filing.download')}
+              {t('letter.download')}
             </Button>
           </div>
           {filing ? (

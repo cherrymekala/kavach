@@ -34,8 +34,11 @@ export function SummaryPanel({ kase, onNext }: { kase: Case; onNext?: () => void
         : t('summary.headlineNoAmount', { insurer })
   const category = facts.rejection_category
   const meaning = category ? t(`summary.meaning.${category}`, { defaultValue: '' }) : ''
+  // Only worth a line when part was paid; otherwise it repeats the claimed amount.
   const unpaid =
-    facts.claim_amount != null ? Math.max(0, facts.claim_amount - (facts.amount_approved ?? 0)) : null
+    facts.claim_amount != null && facts.amount_approved
+      ? Math.max(0, facts.claim_amount - facts.amount_approved)
+      : null
 
   const rows = [
     { key: t('summary.patient'), value: facts.patient_name },
@@ -81,8 +84,8 @@ export function SummaryPanel({ kase, onNext }: { kase: Case; onNext?: () => void
       </div>
 
       <div className="grid grid-cols-2 gap-2.5">
-        <div className="flex flex-col gap-1 rounded-[22px] bg-primary p-4 text-primary-foreground">
-          <p className="text-xs font-semibold opacity-80">{t('summary.claimed')}</p>
+        <div className="flex flex-col gap-1 rounded-[22px] bg-card p-4">
+          <p className="text-xs font-semibold text-muted-foreground">{t('summary.claimed')}</p>
           <p className="font-display text-xl font-bold tracking-[-0.03em] tabular-nums">{claimed ?? '—'}</p>
         </div>
         <div className="flex flex-col gap-1 rounded-[22px] bg-card p-4">

@@ -62,8 +62,14 @@ def _escalate(case: Case, now: datetime, why: str) -> None:
         case,
         now,
         "escalated",
-        f"{why} Your {steps[case.escalation_step]['form']} for {steps[case.escalation_step]['step']} is ready to review and file.",
+        f"{why} Your {_form_for(steps[case.escalation_step])} is ready to review and file.",
     )
+
+
+def _form_for(step: dict) -> str:
+    """'Annexure VI-A for Insurance Ombudsman', but not 'Bima Bharosa online complaint for Bima Bharosa complaint'."""
+    form, body = step["form"], step["step"]
+    return form if body.split()[0].lower() in form.lower() else f"{form} for {body}"
 
 
 def record_reply(case: Case, req: ReplyRequest, now: datetime) -> Case:
