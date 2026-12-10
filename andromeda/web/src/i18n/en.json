@@ -7,20 +7,15 @@
     "save": "Save"
   },
   "auth": {
-    "kicker": "Health insurance, defended",
     "headline": "Claim rejected? Let's fight it together.",
     "subhead": "We read your documents, explain the rejection in your language, and file the appeal for you.",
     "language": "Language",
     "signIn": "Sign in",
     "privacy": "A one-time code is sent to your phone. We never share your documents.",
-    "signedInAs": "Signed in as {{phone}}.",
-    "featureRead": "Reads your rejection letter and policy",
-    "featureExplain": "Explains the rejection in your language",
-    "featureFile": "Files and tracks your appeal to resolution"
+    "signedInAs": "Signed in as {{phone}}."
   },
   "otp": {
     "phoneLabel": "Phone number",
-    "phonePlaceholder": "99999 00001",
     "sendCode": "Send code",
     "codeLabel": "Enter the 6-digit code",
     "sentTo": "Sent to {{dial}} {{phone}}.",
@@ -688,7 +683,7 @@
     "details": "Technical details"
   },
   "guides": {
-    "link": "Claim rejected? Read the guides by rejection reason"
+    "link": "Read the guides by rejection reason"
   },
   "check": {
     "title": "Check your rejection letter",

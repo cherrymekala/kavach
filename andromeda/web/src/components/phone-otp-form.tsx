@@ -97,7 +97,6 @@ export function PhoneOTPForm({ onSend, onVerify }: PhoneOTPFormProps) {
             id="phone"
             type="tel"
             inputMode="numeric"
-            placeholder={t('otp.phonePlaceholder')}
             value={phone}
             onChange={(e) => setPhone(e.target.value.replace(/\D/g, ''))}
             className="flex-1"
