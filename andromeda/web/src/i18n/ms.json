@@ -719,6 +719,7 @@
     "daysLeft_one": "Tinggal {{count}} hari.",
     "daysLeft_other": "Tinggal {{count}} hari.",
     "steps": "Cara membuat rayuan",
+    "stepReply": "Mereka sepatutnya membalas dalam masa {{days}} hari.",
     "ctaTitle": "Sediakan rayuan saya",
     "ctaSub": "Kavach mencari peraturan dan keputusan lalu untuk kes anda, menulis surat rayuan, mengisi borang rasmi dan menjejak setiap tarikh akhir. Log masuk dengan telefon untuk menyimpan surat ini sebagai kes anda.",
     "cta": "Sediakan rayuan saya",

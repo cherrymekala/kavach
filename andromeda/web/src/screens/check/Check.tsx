@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useNavigate } from 'react-router-dom'
 import { ArrowRightIcon, CalendarClockIcon, ClipboardPasteIcon, ShieldCheckIcon, UploadIcon } from 'lucide-react'
@@ -32,6 +32,9 @@ export function Check() {
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [result, setResult] = useState<PreviewResult | null>(null)
+  useEffect(() => {
+    document.title = `${t('check.title')} | Kavach`
+  }, [t])
 
   async function check(f: File) {
     setFile(f)
@@ -160,7 +163,7 @@ function Result({ result, onBuild, onReset }: { result: PreviewResult; onBuild: 
       <div className="flex flex-col gap-4 pt-6">
         <h1 className="font-display text-2xl font-bold tracking-[-0.03em]">{t('check.notLetterTitle')}</h1>
         <p className="text-muted-foreground">{t('check.notLetterSub')}</p>
-        <Button className="h-12 self-start" onClick={onReset}>{t('check.tryAgain')}</Button>
+        <Button className="h-12 self-start" onClick={onReset}>{t('check.another')}</Button>
       </div>
     )
   }
@@ -190,13 +193,17 @@ function Result({ result, onBuild, onReset }: { result: PreviewResult; onBuild: 
       ) : null}
 
       {g ? (
-        <a href={`/guides/${g.slug}`} className="flex items-center gap-4 rounded-[22px] bg-primary p-5 text-primary-foreground">
-          <span className="font-display text-4xl font-bold tracking-[-0.04em]">{g.won_pct}%</span>
+        // A plain card: "Build my appeal" is the main action. The guide opens in a new tab because
+        // the result lives only in this page (nothing is stored), so leaving would lose it.
+        <div className="flex items-center gap-4 rounded-[22px] bg-card p-5">
+          <span className="font-display text-4xl font-bold tracking-[-0.04em] text-brand">{g.won_pct}%</span>
           <span className="min-w-0 flex-1 text-sm leading-snug">
-            {t('check.odds', { total: g.total.toLocaleString() })}
-            <span className="mt-1 flex items-center gap-1 font-bold underline">{t('check.readGuide')} <ArrowRightIcon className="size-4" aria-hidden /></span>
+            {t('check.odds', { total: g.total.toLocaleString('en-IN') })}
+            <a href={`/guides/${g.slug}`} target="_blank" rel="noopener" className="mt-1 flex w-fit items-center gap-1 font-bold text-brand underline">
+              {t('check.readGuide')} <ArrowRightIcon className="size-4" aria-hidden />
+            </a>
           </span>
-        </a>
+        </div>
       ) : null}
 
       {result.deadline ? (
@@ -216,8 +223,12 @@ function Result({ result, onBuild, onReset }: { result: PreviewResult; onBuild: 
             {result.ladder.map((s, i) => (
               <li key={s.step} className="flex gap-3 text-sm">
                 <span className="grid size-6 shrink-0 place-items-center rounded-full bg-accent text-xs font-bold text-brand">{i + 1}</span>
-                <span>
-                  <b>{s.step}</b> · {t('tracker.replyWithin', { days: s.deadline_days })}
+                <span className="flex flex-col">
+                  <b>{s.step}</b>
+                  {/* Who to send it to and who replies, not just a bare "Reply within N days". */}
+                  <span className="text-muted-foreground">
+                    {whoFor(s.step, s.dispute_body)}. {t('check.stepReply', { days: s.deadline_days })}
+                  </span>
                 </span>
               </li>
             ))}
@@ -225,9 +236,9 @@ function Result({ result, onBuild, onReset }: { result: PreviewResult; onBuild: 
         </div>
       ) : null}
 
+      {/* No heading: it only repeated the button's "Build my appeal". */}
       <div className="flex flex-col gap-3 rounded-[24px] border border-line bg-surface p-5">
-        <h2 className="font-display text-xl font-bold tracking-[-0.03em]">{t('check.ctaTitle')}</h2>
-        <p className="text-sm text-muted-foreground">{t('check.ctaSub')}</p>
+        <p className="text-sm">{t('check.ctaSub')}</p>
         <Button className="h-12" onClick={onBuild}>
           {t('check.cta')}
           <ArrowRightIcon aria-hidden />
@@ -239,6 +250,13 @@ function Result({ result, onBuild, onReset }: { result: PreviewResult; onBuild: 
       <p className="text-xs text-muted-foreground">{t('check.disclaimer')}</p>
     </div>
   )
+}
+
+/** "Insurance Ombudsman" + "Insurance Ombudsman (office for the complainant's district)" -> "Office for the complainant's district". */
+function whoFor(step: string, body: string): string {
+  if (!body.startsWith(step)) return body
+  const rest = body.slice(step.length).trim().replace(/^\((.*)\)$/, '$1')
+  return rest ? rest.charAt(0).toUpperCase() + rest.slice(1) : body
 }
 
 /** "STAR HEALTH AND ALLIED INSURANCE CO. LTD." -> "Star Health and Allied Insurance", for a headline. */
