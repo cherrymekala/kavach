@@ -1,6 +1,5 @@
 import type { ReactNode } from 'react'
 import { cn } from '@/lib/cn'
-import { KavachMark } from './kavach-plates'
 
 export type ShieldTone = 'brand' | 'good' | 'mixed' | 'low'
 
@@ -14,7 +13,7 @@ const PILL: Record<ShieldTone, string> = {
 
 /**
  * The key message of a panel: a white card with the title in the display face, a tone
- * pill, and the Kavach mark faint in the corner.
+ * pill. No watermark: the mark is already in the header and ran under the text on phones.
  */
 export function ShieldHero({ tone = 'brand', eyebrow, children, footer, actions }: {
   tone?: ShieldTone
@@ -24,9 +23,8 @@ export function ShieldHero({ tone = 'brand', eyebrow, children, footer, actions 
   actions?: ReactNode
 }) {
   return (
-    <div className="animate-rise relative overflow-hidden rounded-[28px] bg-card px-6 pt-6 pb-7 text-card-foreground shadow-[0_18px_40px_rgb(46_31_184/0.08)]">
-      <KavachMark animate={false} className="pointer-events-none absolute -right-6 -bottom-8 h-44 text-brand opacity-[0.07]" />
-      <div className="relative flex flex-col gap-3">
+    <div className="animate-rise rounded-[28px] bg-card px-6 pt-6 pb-7 text-card-foreground shadow-[0_18px_40px_rgb(46_31_184/0.08)]">
+      <div className="flex flex-col gap-3">
         {eyebrow ? (
           <span className={cn('w-fit rounded-full px-3 py-1 text-xs font-bold', PILL[tone])}>{eyebrow}</span>
         ) : null}

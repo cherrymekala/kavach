@@ -59,10 +59,12 @@ const DOT: Record<string, string> = {
 
 function StatusLine({ status }: { status: string }) {
   const { t } = useTranslation()
+  const label = t(`workspace.status.${status}`, { defaultValue: status })
+  // On phones only the dot shows, so the case title is not cut off; the label stays for screen readers.
   return (
-    <span className="flex shrink-0 items-center gap-2 text-sm text-muted-foreground">
+    <span className="flex shrink-0 items-center gap-2 text-sm text-muted-foreground" title={label}>
       <span className={cn('size-2 rounded-full', DOT[status] ?? 'bg-muted-foreground/50', status === 'analysing' && 'animate-pulse')} />
-      {t(`workspace.status.${status}`, { defaultValue: status })}
+      <span className="sr-only sm:not-sr-only">{label}</span>
     </span>
   )
 }
@@ -224,7 +226,7 @@ function HearingBlock({ onStart, locked }: { onStart: () => void; locked: boolea
           {locked ? t('unlock.rehearsalLocked') : t('hearing.introSub')}
         </p>
       </div>
-      <Button variant="outline" disabled={locked} onClick={onStart}>
+      <Button disabled={locked} onClick={onStart}>
         <MicIcon className="size-4" aria-hidden />
         {t('hearing.start')}
       </Button>
@@ -478,7 +480,7 @@ export function Dossier() {
       <div className="flex min-h-0 flex-1">
         <div className="relative min-w-0 flex-1">
           <div className="h-full overflow-y-auto">
-            <div className="mx-auto w-full max-w-[760px] px-5 py-8 pb-32 md:px-10">
+            <div className="mx-auto w-full max-w-[760px] px-5 py-8 pb-40 md:px-10 lg:pb-32">
               <div className="flex flex-col gap-8">{activeContent}</div>
             </div>
           </div>
