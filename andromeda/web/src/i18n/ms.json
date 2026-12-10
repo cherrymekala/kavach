@@ -468,6 +468,7 @@
     "worst": "menang apabila insurer memetik {{ground}}: alasan yang paling sukar",
     "chartTitle": "Kekerapan pesakit menang",
     "won": "Bahagian award yang tuntutannya dibayar sepenuhnya atau sebahagian. Alasan dengan kurang 20 award tidak disertakan.",
+    "wonYear": "Bahagian award yang tuntutannya dibayar sepenuhnya atau sebahagian. Tahun dengan kurang daripada 30 award tidak ditunjukkan ({{years}}).",
     "by": {
       "category": "Alasan",
       "insurer": "Insurer",
@@ -590,8 +591,8 @@
   "scorecard": {
     "listTitle": "Kad skor penanggung insurans",
     "listSub": "Keputusan pesakit di Ombudsman terhadap setiap penanggung insurans, berdasarkan award yang diterbitkan.",
-    "awards_one": "{{count}} award diterbitkan",
-    "awards_other": "{{count}} award diterbitkan",
+    "awards_one": "{{n}} award diterbitkan",
+    "awards_other": "{{n}} award diterbitkan",
     "kicker": "Kad skor penanggung insurans · India",
     "nowKnownAs": "Kini dikenali sebagai {{name}}.",
     "headline": "daripada {{total}} pertikaian yang sampai ke award Insurance Ombudsman ({{from}}–{{to}}) berakhir dengan tuntutan dibayar sepenuhnya atau sebahagiannya",
@@ -610,7 +611,7 @@
     "years": "Mengikut tahun",
     "yearDetail": "Pesakit menang {{pct}}% daripada {{count}} award",
     "aboutTitle": "Tentang angka ini",
-    "about": "Ini ialah award Insurance Ombudsman yang diterbitkan, kebanyakannya dari 2005 hingga 2016, dibaca dan dilabel oleh Kavach. Ia menunjukkan bagaimana pertikaian yang sampai ke peringkat award berakhir, bukan kekerapan penanggung insurans menolak tuntutan, dan mungkin tidak mencerminkan amalan penanggung insurans hari ini. Alasan dengan kurang daripada 10 award tidak disertakan.",
+    "about": "Ini ialah award Insurance Ombudsman yang diterbitkan, kebanyakannya dari {{from}} hingga {{to}}, dibaca dan dilabel oleh Kavach. Ia menunjukkan bagaimana pertikaian yang sampai ke peringkat award berakhir, bukan kekerapan penanggung insurans menolak tuntutan, dan mungkin tidak mencerminkan amalan penanggung insurans hari ini. Alasan dengan kurang daripada 10 award tidak disertakan.",
     "back": "Semua maklumat",
     "missing": "Tiada kad skor untuk penanggung insurans itu: terlalu sedikit award diterbitkan.",
     "cta": "Tuntutan anda ditolak oleh {{insurer}}? Mula secara percuma"
