@@ -40,6 +40,14 @@ const num = (n) => n.toLocaleString('en-IN')
 const OUTCOME = { allowed: 'Patient won', partly_allowed: 'Partly paid', dismissed: 'Insurer won' }
 const OMBUDSMAN_SLUG = 'insurance-ombudsman-complaint'
 
+// "079 - 25501201/02" -> "+917925501201": the first number, in international form, for tel: links.
+function telHref(phone) {
+  const [std, rest = ''] = phone.split('-').map((x) => x.trim())
+  const local = (rest.split('/')[0] || '').replace(/\D/g, '')
+  const digits = (std.replace(/\D/g, '') + local).replace(/^0/, '')
+  return `+91${digits}`
+}
+
 const CSS = `
 :root{--bg:#eeedf4;--card:#fff;--ink:#121027;--muted:#5d5a78;--line:#dddbe8;--indigo:#3b2bd9;--soft:#e4e1fb;--verm:#ff5a36;--mint:#12805c}
 @media (prefers-color-scheme:dark){:root{--bg:#0f0e1a;--card:#1a1829;--ink:#ecebf5;--muted:#a9a6c2;--line:#2c2a40;--indigo:#8f85ff;--soft:#26224a;--verm:#ff7a5c;--mint:#3cc79c}}
@@ -70,13 +78,16 @@ ol.steps{padding-left:20px}ol.steps li{margin:8px 0}
 .list{list-style:none;padding:0;margin:0}.list li{border-bottom:1px solid var(--line)}.list a{display:flex;justify-content:space-between;gap:12px;padding:14px 4px;text-decoration:none;color:var(--ink)}.list b{color:var(--indigo)}
 details{border-bottom:1px solid var(--line);padding:12px 0}summary{font-weight:700;cursor:pointer}
 .note{font-size:14px;color:var(--muted)}
+.contact{display:flex;flex-direction:column;gap:4px;margin:8px 0 0}.contact a{padding:4px 0}
+.crumbs{font-size:14px;color:var(--muted);margin-top:8px}
+.rule{margin:16px 0 24px}.rule h3{margin-bottom:8px}
 footer{margin:48px 0 32px;font-size:14px;color:var(--muted)}
 .band{background:var(--card);border-radius:24px;padding:24px;margin:40px 0;border:1px solid var(--line);text-align:center}
 `
 
 const MARK = `<svg viewBox="0 0 60 68" aria-hidden="true"><path d="M30 2 56 11v22c0 17-11 29-26 33C15 62 4 50 4 33V11z" fill="none" stroke="currentColor" stroke-width="5"/><path d="M14 22 30 29 46 22" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 38 30 45 46 38" fill="none" stroke="#FF5A36" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>`
 
-function page({ urlPath, title, description, body, jsonld = [] }) {
+function page({ urlPath, title, description, body, jsonld = [], sourceNote = true }) {
   const url = SITE + urlPath
   return `<!doctype html>
 <html lang="en-IN">
@@ -102,7 +113,7 @@ ${jsonld.map((j) => `<script type="application/ld+json">${JSON.stringify(j)}</sc
 ${body}
 </main>
 <footer>
-<p>Kavach helps patients in India, Singapore and Malaysia appeal rejected health-insurance claims. This page is general information, not legal advice. Figures come from ${num(I.overall.total)} Insurance Ombudsman award synopses published by the Council for Insurance Ombudsmen (${esc(I.period.from)}–${esc(I.period.to)}).</p>
+${sourceNote ? `<p>Kavach helps patients in India, Singapore and Malaysia appeal rejected health-insurance claims. This page is general information, not legal advice. Figures come from ${num(I.overall.total)} Insurance Ombudsman award synopses published by the Council for Insurance Ombudsmen (${esc(I.period.from)}–${esc(I.period.to)}).</p>` : ''}
 <p><a href="/guides">All guides</a> · <a href="/guides/${OMBUDSMAN_SLUG}">How to complain to the Ombudsman</a> · <a href="/insights">Rejection patterns</a></p>
 </footer>
 </div>
@@ -111,11 +122,37 @@ ${body}
 `
 }
 
-function ladderHtml() {
+// Plain-language instruction per step (the pack's step / body / form fields repeat each other when
+// joined: "Insurance Ombudsman (Insurance Ombudsman (office…)). Use: Annexure VI-A (…)").
+const STEP_HOWTO = {
+  'Insurer grievance cell': () => "Write to your insurer's grievance redressal officer with an appeal letter.",
+  'Bima Bharosa complaint': () =>
+    'Complain to IRDAI on the <a href="https://bimabharosa.irdai.gov.in" rel="noopener">Bima Bharosa portal</a>.',
+  'Insurance Ombudsman': (here) =>
+    `Send the Annexure VI-A complaint form to ${here ? 'the Ombudsman office for your district' : `the <a href="/guides/${OMBUDSMAN_SLUG}">Ombudsman office for your district</a>`}.`,
+}
+
+function ladderHtml({ onOmbudsmanPage = false } = {}) {
   return `<ol class="steps">${G.ladder
-    .map((s) => `<li><b>${esc(s.step)}</b> (${esc(s.dispute_body)}). Use: ${esc(s.form)}. They should reply within ${s.deadline_days} days.</li>`)
+    .map((s) => {
+      const howto = STEP_HOWTO[s.step]?.(onOmbudsmanPage) ?? `Send the ${esc(s.form)} to the ${esc(s.dispute_body)}.`
+      return `<li><b>${esc(s.step)}.</b> ${howto} They should reply within ${s.deadline_days} days.</li>`
+    })
     .join('')}</ol>
 <p>You have <b>${Math.round(G.limitation.days / 30)} months (${G.limitation.days} days)</b> from ${esc(G.limitation.from)} to approach the ${esc(G.limitation.body)}. Complaining to the Ombudsman is free and you do not need a lawyer.</p>`
+}
+
+function crumbs(urlPath, here) {
+  const html = `<nav class="crumbs" aria-label="Breadcrumb"><a href="/guides">Guides</a> · ${esc(here)}</nav>`
+  const data = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Guides', item: SITE + '/guides' },
+      { '@type': 'ListItem', position: 2, name: here, item: SITE + urlPath },
+    ],
+  }
+  return { html, data }
 }
 
 function faq(qas) {
@@ -144,15 +181,16 @@ function guidePage(g) {
   const s = g.stats
   const label = LABEL[g.key] ?? g.key
   const urlPath = `/guides/${g.slug}`
-  const title = `Health insurance claim rejected for “${label}”? What the Ombudsman decided in ${num(s.total)} cases`
+  const title = `Claim rejected for “${label}”? ${s.won_pct}% won at the Ombudsman`
   const description = `${s.won_pct}% of ${num(s.total)} published Insurance Ombudsman cases about “${label}” ended with the claim paid in full or in part. The IRDAI rules, real decisions and how to appeal.`
   const qas = [
     [`Can I appeal a health claim rejected for “${label}”?`, `Yes. Write to the insurer's grievance cell first, then IRDAI's Bima Bharosa portal, then the Insurance Ombudsman. In ${num(s.total)} published Ombudsman cases on this ground, ${s.won_pct}% ended with the claim paid in full or in part.`],
     [`How often does the insurer win a “${label}” dispute?`, `In ${num(s.dismissed)} of ${num(s.total)} published cases (${Math.round((100 * s.dismissed) / s.total)}%) the Ombudsman upheld the rejection. In ${num(s.partly_allowed)} more, the insurer had to pay part of the claim.`],
     [`Which IRDAI rules apply to a “${label}” rejection?`, g.rules.map((r) => `${r.ref}${r.title ? ` (${r.title})` : ''}`).join('; ') + '.'],
   ]
+  const crumb = crumbs(urlPath, label)
   const body = `
-<p class="note">Guide · Rejection reason</p>
+${crumb.html}
 <h1>Claim rejected for “${esc(label)}”?</h1>
 <p class="lead">${esc(MEANING[g.key] ?? '')}</p>
 
@@ -165,7 +203,7 @@ function guidePage(g) {
 <p class="note">From ${num(s.total)} published Insurance Ombudsman awards on this ground. ${esc(G.note)}</p>
 
 <h2>What the rules say</h2>
-${g.rules.map((r) => `<div class="card"><h3>${esc(r.title ?? r.ref)}</h3><blockquote>${esc(r.text)}</blockquote><p class="ref">${esc(r.ref)}${r.text.includes('####') ? ' · “####” is filled in by each policy: check yours for the number of months' : ''}</p></div>`).join('')}
+${g.rules.map((r) => `<div class="rule"><h3>${esc(r.title ?? r.ref)}</h3><blockquote>${esc(r.text)}</blockquote><p class="ref">${esc(r.ref)}${r.text.includes('####') ? ' · “####” is filled in by each policy: check yours for the number of months' : ''}</p></div>`).join('')}
 
 <h2>Real Ombudsman decisions</h2>
 ${g.examples
@@ -190,12 +228,12 @@ ${qas.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></de
     .filter((o) => o.slug !== g.slug)
     .map((o) => `<li><a href="/guides/${o.slug}"><span>${esc(LABEL[o.key] ?? o.key)}</span><b>${o.stats.won_pct}%</b></a></li>`)
     .join('')}</ul>`
-  return { urlPath, html: page({ urlPath, title, description, body, jsonld: [article(urlPath, title, description), faq(qas)] }) }
+  return { urlPath, html: page({ urlPath, title, description, body, jsonld: [article(urlPath, title, description), faq(qas), crumb.data] }) }
 }
 
 function indexPage() {
   const urlPath = '/guides'
-  const title = 'Health insurance claim rejected in India? Guides by rejection reason'
+  const title = 'Health claim rejected in India? Guides by rejection reason'
   const description = `How ${num(I.overall.total)} Insurance Ombudsman cases ended, by rejection reason: room rent, pre-existing disease, waiting periods, non-disclosure and more. Rules, real decisions and how to appeal.`
   const body = `
 <h1>Claim rejected? Start with the reason.</h1>
@@ -213,7 +251,7 @@ function indexPage() {
 
 function ombudsmanPage() {
   const urlPath = `/guides/${OMBUDSMAN_SLUG}`
-  const title = 'How to file an Insurance Ombudsman complaint for a rejected health claim'
+  const title = 'How to file an Insurance Ombudsman complaint (health claims)'
   const description = 'Step by step: when you can go to the Insurance Ombudsman, the time limit, the Annexure VI-A form, which office to choose and what happens at the hearing. Free, no lawyer needed.'
   const offices = JSON.parse(fs.readFileSync(path.join(packs, 'IN.json'), 'utf8')).ombudsman_offices ?? []
   const qas = [
@@ -222,12 +260,13 @@ function ombudsmanPage() {
     ['Which form do I use?', 'The complaint form in Annexure VI-A of the Insurance Ombudsman Rules, 2017, sent to the Ombudsman office for your area. You can also complain online.'],
     ['Do I need a lawyer and does it cost anything?', 'No. Complaints are free and you present your case yourself at the hearing.'],
   ]
+  const crumb = crumbs(urlPath, 'Insurance Ombudsman')
   const body = `
-<p class="note">Guide · Insurance Ombudsman</p>
+${crumb.html}
 <h1>How to file an Insurance Ombudsman complaint</h1>
 <p class="lead">The Insurance Ombudsman decides disputes between policyholders and insurers. It is free, you do not need a lawyer, and in ${num(I.overall.total)} published health cases <b>${I.overall.won_pct}%</b> ended with the claim paid in full or in part.</p>
 <h2>The steps, in order</h2>
-${ladderHtml()}
+${ladderHtml({ onOmbudsmanPage: true })}
 <h2>What to send with your complaint</h2>
 <ol class="steps">
 <li>The completed Annexure VI-A form, signed.</li>
@@ -238,22 +277,23 @@ ${ladderHtml()}
 </ol>
 <h2>Which office?</h2>
 <p>Send it to the Ombudsman office that covers the area where you live. There are ${offices.length} offices:</p>
-${offices.map((o) => `<div class="card"><h3>${esc(o.centre)}</h3><p style="margin:0">Covers: ${esc(o.jurisdiction)}</p><p class="ref">${esc(o.address)}${o.email ? ` · ${esc(o.email)}` : ''}${o.phone ? ` · ${esc(o.phone)}` : ''}</p></div>`).join('')}
+${offices.map((o) => `<div class="card"><h3>${esc(o.centre)}</h3><p style="margin:0">Covers: ${esc(o.jurisdiction)}</p><p class="ref">${esc(o.address)}</p>${o.email || o.phone ? `<p class="contact">${o.email ? `<a href="mailto:${esc(o.email)}">${esc(o.email)}</a>` : ''}${o.phone ? `<a href="tel:${telHref(o.phone)}">${esc(o.phone)}</a>` : ''}</p>` : ''}</div>`).join('')}
 <p class="note">Office details from cioins.co.in. Check the Council for Insurance Ombudsmen website before sending, as addresses can change.</p>
 <h2>The hearing</h2>
 <p>The Ombudsman hears both sides, in person or by video. Keep your answers short and stick to dates and documents. Kavach lets you rehearse it with a live AI Ombudsman and insurer's representative.</p>
 <div class="band"><h2 style="margin-top:0">Let Kavach fill the form</h2><p>Upload your rejection letter and policy. Kavach writes your appeal, fills the Annexure VI-A form and picks the right office from your address.</p><a class="cta" href="/check">Check my claim</a></div>
 <h2>Common questions</h2>
 ${qas.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}`
-  return { urlPath, html: page({ urlPath, title, description, body, jsonld: [article(urlPath, title, description), faq(qas)] }) }
+  return { urlPath, html: page({ urlPath, title, description, body, jsonld: [article(urlPath, title, description), faq(qas), crumb.data] }) }
 }
 
 function insurerPage(ins) {
   const urlPath = `/insurers/${ins.slug}`
-  const title = `${ins.key} health claim rejected? How ${num(ins.total)} Ombudsman cases ended`
+  const title = `${ins.key} claim rejected? How ${num(ins.total)} Ombudsman cases ended`
   const description = `${ins.won_pct}% of ${num(ins.total)} published Insurance Ombudsman cases against ${ins.key} ended with the claim paid in full or in part. Breakdown by rejection reason and how to appeal.`
+  const crumb = crumbs(urlPath, ins.key)
   const body = `
-<p class="note">Insurer · Ombudsman outcomes</p>
+${crumb.html}
 <h1>${esc(ins.key)}: how disputes ended</h1>
 ${ins.now_known_as ? `<p class="note">Now known as ${esc(ins.now_known_as)}.</p>` : ''}
 <div class="stats">
@@ -274,7 +314,7 @@ ${ins.now_known_as ? `<p class="note">Now known as ${esc(ins.now_known_as)}.</p>
 <h2>How to appeal</h2>
 ${ladderHtml()}
 <div class="band"><h2 style="margin-top:0">Rejected by ${esc(ins.key)}?</h2><p>Kavach reads your rejection letter and policy, finds the rules and past decisions that apply, and writes your appeal.</p><a class="cta" href="/check">Check my claim</a></div>`
-  return { urlPath, html: page({ urlPath, title, description, body, jsonld: [article(urlPath, title, description)] }) }
+  return { urlPath, html: page({ urlPath, title, description, body, jsonld: [article(urlPath, title, description), crumb.data] }) }
 }
 
 function write(urlPath, html) {
@@ -296,6 +336,7 @@ fs.writeFileSync(
     description: 'This page does not exist.',
     body: `<h1>We couldn’t find that page</h1><p class="lead">The link may be old or mistyped. These are good places to start:</p>
 <ul class="list"><li><a href="/guides"><span>Guides by rejection reason</span><b>→</b></a></li><li><a href="/guides/${OMBUDSMAN_SLUG}"><span>How to complain to the Insurance Ombudsman</span><b>→</b></a></li><li><a href="/check"><span>Check my claim</span><b>→</b></a></li></ul>`,
+    sourceNote: false,
   }).replace(/<link rel="canonical"[^>]*>/, '<meta name="robots" content="noindex">'),
 )
 
