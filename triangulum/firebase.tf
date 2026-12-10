@@ -1,13 +1,14 @@
 # Firebase for the web app (andromeda/web): project, web app, phone sign-in, hosting site.
 
 variable "auth_test_phone_numbers" {
-  description = "Fictional numbers that sign in with a fixed code and never send an SMS (demos and testing)."
+  description = <<-EOT
+    Fictional numbers that sign in with a fixed code and never send an SMS (demos and testing).
+    Every one of them is a working login on the live site, so keep them and their codes out of
+    the repo: set them in terraform.tfvars (git-ignored) with a code that is not guessable.
+  EOT
   type        = map(string)
-  default = {
-    "+919999900001" = "123456"
-    "+919999900002" = "123456"
-    "+6580000001"   = "123456"
-  }
+  default     = {}
+  sensitive   = true
 }
 
 resource "google_project_service" "firebase" {

@@ -3,16 +3,9 @@ import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import type { ConfirmationResult } from 'firebase/auth'
 import { RecaptchaVerifier } from 'firebase/auth'
-import { FileTextIcon, LanguagesIcon, SendIcon } from 'lucide-react'
 import { KavachMark, KavachPlates, LanguageSwitcher, PhoneOTPForm } from '@/components'
 import { auth, mapAuthError, sendOtp } from '@/firebase'
 import { useAuth } from '@/auth'
-
-const FEATURES = [
-  { icon: FileTextIcon, key: 'auth.featureRead' },
-  { icon: LanguagesIcon, key: 'auth.featureExplain' },
-  { icon: SendIcon, key: 'auth.featureFile' },
-] as const
 
 export function SignIn() {
   const location = useLocation()
@@ -57,31 +50,17 @@ export function SignIn() {
 
   return (
     <div className="min-h-dvh lg:grid lg:grid-cols-2">
-      {/* Brand panel — desktop only: the plates assemble beside the headline */}
+      {/* Brand panel — desktop only: the plates assemble above the headline */}
       <div className="relative hidden flex-col justify-between overflow-hidden bg-card px-12 py-12 lg:flex">
         <div className="flex items-center gap-2.5">
           <KavachMark className="h-8 text-ink" />
           <span className="font-display text-xl font-extrabold tracking-[-0.05em]">kavach</span>
         </div>
 
-        <div className="flex items-center gap-10">
-          <div className="max-w-md">
-            <p className="text-sm font-semibold text-brand">{t('auth.kicker')}</p>
-            <h1 className="mt-4 font-display text-[2.6rem] leading-[1.1] font-bold tracking-[-0.03em] text-balance">{t('auth.headline')}</h1>
-            <p className="mt-4 text-lg text-muted-foreground">{t('auth.subhead')}</p>
-
-            <ul className="mt-10 flex flex-col gap-4">
-              {FEATURES.map(({ icon: Icon, key }) => (
-                <li key={key} className="flex items-center gap-3">
-                  <span className="grid size-9 shrink-0 place-items-center rounded-full bg-accent text-accent-foreground">
-                    <Icon className="size-4" aria-hidden />
-                  </span>
-                  <span>{t(key)}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <KavachPlates size={240} className="hidden xl:block" />
+        <div className="max-w-md">
+          <KavachPlates size={160} />
+          <h1 className="mt-8 font-display text-[2.6rem] leading-[1.1] font-bold tracking-[-0.03em] text-balance">{t('auth.headline')}</h1>
+          <p className="mt-4 text-lg text-muted-foreground">{t('auth.subhead')}</p>
         </div>
 
         {/* Spacer keeps the pitch centred; the privacy note and links already sit beside the form. */}
@@ -95,13 +74,15 @@ export function SignIn() {
             <KavachMark className="h-7 text-ink" />
             <span className="font-display text-lg font-extrabold tracking-[-0.05em]">kavach</span>
           </div>
-          <LanguageSwitcher />
+          <div className="ml-auto">
+            <LanguageSwitcher />
+          </div>
         </header>
 
         <main className="flex flex-1 items-center justify-center px-5 pb-10 sm:px-8">
           <div className="w-full max-w-md">
-            <div className="mb-8 flex flex-col items-center text-center lg:hidden">
-              <KavachPlates size={150} />
+            <div className="mb-6 flex flex-col items-center text-center lg:hidden">
+              <KavachPlates size={120} />
               <h1 className="mt-4 font-display text-[1.65rem] leading-[1.15] font-bold tracking-[-0.03em] text-balance">{t('auth.headline')}</h1>
               <p className="mt-3 max-w-[36ch] text-muted-foreground">{t('auth.subhead')}</p>
             </div>
@@ -114,17 +95,7 @@ export function SignIn() {
               </div>
             </div>
 
-            <ul className="mt-6 flex flex-col gap-2.5 lg:hidden">
-              {FEATURES.map(({ icon: Icon, key }) => (
-                <li key={key} className="flex items-center gap-3 text-sm text-muted-foreground">
-                  <span className="grid size-8 shrink-0 place-items-center rounded-full bg-brand-soft text-brand">
-                    <Icon className="size-4" aria-hidden />
-                  </span>
-                  {t(key)}
-                </li>
-              ))}
-            </ul>
-            <Link to="/check" className="mt-6 block rounded-[20px] bg-accent p-4 text-sm font-bold text-accent-foreground">{t('check.link')} →</Link>
+            <Link to="/check" className="mt-4 block rounded-[20px] bg-accent p-4 text-sm font-bold text-accent-foreground">{t('check.link')} →</Link>
             <a href="/guides" className="mt-3 inline-block text-sm font-semibold text-brand underline">{t('guides.link')}</a>
           </div>
         </main>

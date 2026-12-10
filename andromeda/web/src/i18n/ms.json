@@ -7,20 +7,15 @@
     "save": "Simpan"
   },
   "auth": {
-    "kicker": "Insurans kesihatan, di pihak anda",
     "headline": "Tuntutan ditolak? Mari kita lawan bersama.",
     "subhead": "Kami membaca dokumen anda, menerangkan sebab penolakan dalam bahasa anda, dan memfailkan rayuan untuk anda.",
     "language": "Bahasa",
     "signIn": "Log masuk",
     "privacy": "Kod sekali guna dihantar ke telefon anda. Kami tidak pernah berkongsi dokumen anda.",
-    "signedInAs": "Log masuk sebagai {{phone}}.",
-    "featureRead": "Membaca surat penolakan dan polisi anda",
-    "featureExplain": "Menerangkan sebab penolakan dalam bahasa anda",
-    "featureFile": "Memfailkan dan menjejak rayuan anda sehingga selesai"
+    "signedInAs": "Log masuk sebagai {{phone}}."
   },
   "otp": {
     "phoneLabel": "Nombor telefon",
-    "phonePlaceholder": "99999 00001",
     "sendCode": "Hantar kod",
     "codeLabel": "Masukkan kod 6 digit",
     "sentTo": "Dihantar ke {{dial}} {{phone}}.",
@@ -688,7 +683,7 @@
     "details": "Butiran teknikal"
   },
   "guides": {
-    "link": "Tuntutan ditolak? Baca panduan mengikut sebab penolakan"
+    "link": "Baca panduan mengikut sebab penolakan"
   },
   "check": {
     "title": "Semak surat penolakan anda",

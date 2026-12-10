@@ -3,3 +3,7 @@ region        = "asia-south1"
 billing_account = "XXXXXX-XXXXXX-XXXXXX"
 budget_amount   = 4500
 alert_email     = "you@example.com"
+
+# Optional demo logins (no SMS sent). Each is a working sign-in on the live site: pick a code
+# nobody can guess and never commit the real values.
+# auth_test_phone_numbers = { "+91XXXXXXXXXX" = "<6-digit code>" }
