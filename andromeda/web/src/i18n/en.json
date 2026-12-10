@@ -719,6 +719,7 @@
     "daysLeft_one": "{{count}} day left.",
     "daysLeft_other": "{{count}} days left.",
     "steps": "How to appeal",
+    "stepReply": "They should reply within {{days}} days.",
     "ctaTitle": "Build my appeal",
     "ctaSub": "Kavach finds the rules and past decisions for your case, writes the appeal letter, fills the official forms and tracks every deadline. Sign in with your phone to save this letter as your case.",
     "cta": "Build my appeal",

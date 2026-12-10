@@ -719,6 +719,7 @@
     "daysLeft_one": "还剩 {{count}} 天。",
     "daysLeft_other": "还剩 {{count}} 天。",
     "steps": "如何申诉",
+    "stepReply": "对方应在 {{days}} 天内答复。",
     "ctaTitle": "为我准备申诉",
     "ctaSub": "Kavach 会找出适用于您案件的规定和过往裁决，撰写申诉信，填写官方表格，并跟踪每个截止日期。用手机登录即可将此信件保存为您的案件。",
     "cta": "为我准备申诉",
