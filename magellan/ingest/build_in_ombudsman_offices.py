@@ -54,9 +54,16 @@ def offices() -> list[dict]:
     return out
 
 
+MUMBAI_WARDS = "Wards of Mumbai other than M/East, M/West, N, S and T (those go to the Thane office)."
+
+
 def main() -> None:
     # The page lists every centre twice; the second copy is an older table with clipped text.
     found = list({o["centre"]: o for o in reversed(offices())}.values())[::-1]
+    # The site links Mumbai's ward list instead of writing it; the Thane entry names the wards it takes.
+    for o in found:
+        if o["centre"] == "Mumbai" and o["jurisdiction"].lower().startswith("list of wards"):
+            o["jurisdiction"] = MUMBAI_WARDS
     pack = json.loads(PACK.read_text(encoding="utf-8"))
     pack["ombudsman_offices"] = found
     PACK.write_text(json.dumps(pack, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")

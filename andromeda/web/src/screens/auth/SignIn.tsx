@@ -50,6 +50,7 @@ export function SignIn() {
 
   return (
     <div className="min-h-dvh lg:grid lg:grid-cols-2">
+      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-background">{t('common.skipToContent')}</a>
       {/* Brand panel — desktop only: the plates assemble above the headline */}
       <div className="relative hidden flex-col justify-between overflow-hidden bg-card px-12 py-12 lg:flex">
         <div className="flex items-center gap-2.5">
@@ -58,7 +59,7 @@ export function SignIn() {
         </div>
 
         <div className="max-w-md">
-          <KavachPlates size={160} />
+          <KavachPlates size={220} />
           <h1 className="mt-8 font-display text-[2.6rem] leading-[1.1] font-bold tracking-[-0.03em] text-balance">{t('auth.headline')}</h1>
           <p className="mt-4 text-lg text-muted-foreground">{t('auth.subhead')}</p>
         </div>
@@ -79,7 +80,7 @@ export function SignIn() {
           </div>
         </header>
 
-        <main className="flex flex-1 items-center justify-center px-5 pb-10 sm:px-8">
+        <main id="main" className="flex flex-1 items-center justify-center px-5 pb-10 sm:px-8">
           <div className="w-full max-w-md">
             <div className="mb-6 flex flex-col items-center text-center lg:hidden">
               <KavachPlates size={120} />
@@ -95,8 +96,8 @@ export function SignIn() {
               </div>
             </div>
 
-            <Link to="/check" className="mt-4 block rounded-[20px] bg-accent p-4 text-sm font-bold text-accent-foreground">{t('check.link')} →</Link>
-            <a href="/guides" className="mt-3 inline-block text-sm font-semibold text-brand underline">{t('guides.link')}</a>
+            <Link to="/check" className="group mt-4 block rounded-[20px] bg-accent p-4 text-sm font-bold text-accent-foreground transition hover:-translate-y-0.5 hover:shadow-[0_12px_24px_-16px_var(--color-brand)] motion-reduce:transform-none">{t('check.link')} <span aria-hidden className="inline-block transition-transform group-hover:translate-x-1 motion-reduce:transform-none">→</span></Link>
+            <a href="/guides" className="mt-2 inline-block py-2 text-sm font-semibold text-brand underline underline-offset-4 transition-[text-decoration-thickness] hover:decoration-2">{t('guides.link')}</a>
           </div>
         </main>
 

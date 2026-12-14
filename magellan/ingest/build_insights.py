@@ -121,7 +121,7 @@ def build() -> dict:
         "by_insurer": by_insurer,
         "by_year": by_year,
         "insurers": _scorecards(records, by_category),
-        "note": "Published awards only, mostly 2005-2013; complaints settled earlier never reach "
+        "note": "Published awards only, most from 2005 to 2013; complaints settled earlier never reach "
         "an award. Rates show how disputes that reached the Ombudsman ended, not how often "
         "insurers reject claims.",
     }

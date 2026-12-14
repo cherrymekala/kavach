@@ -261,10 +261,12 @@ export function useScorecard(country: string, slug: string | undefined) {
   })
 }
 
-export function useInsights(country: string) {
+/** `placeholder`: the same report bundled at build time, shown at once while the API answers. */
+export function useInsights(country: string, placeholder?: Insights) {
   return useQuery({
     queryKey: ['insights', country],
     queryFn: () => apiFetch<Insights>(`/insights/${country}`),
+    placeholderData: placeholder,
     staleTime: Infinity,
     retry: false,
   })

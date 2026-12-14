@@ -4,7 +4,8 @@
     "back": "Back",
     "language": "Language",
     "cancel": "Cancel",
-    "save": "Save"
+    "save": "Save",
+    "skipToContent": "Skip to content"
   },
   "auth": {
     "headline": "Claim rejected? Let's fight it together.",

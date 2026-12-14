@@ -83,6 +83,24 @@ details{border-bottom:1px solid var(--line);padding:12px 0}summary{font-weight:7
 .rule{margin:16px 0 24px}.rule h3{margin-bottom:8px}
 footer{margin:48px 0 32px;font-size:14px;color:var(--muted)}
 .band{background:var(--card);border-radius:24px;padding:24px;margin:40px 0;border:1px solid var(--line);text-align:center}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:999px;z-index:9}.skip:focus{left:8px}
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:.18s ease-out both vt-out}::view-transition-new(root){animation:.24s ease-out both vt-in}
+@keyframes vt-out{to{opacity:0}}@keyframes vt-in{from{opacity:0;transform:translateY(6px)}}
+@media (max-width:520px){.stats{grid-template-columns:repeat(3,1fr);gap:8px}.stats.four{grid-template-columns:1fr 1fr}.list .meta{display:block}.stat{padding:12px}.stat b{font-size:22px}.stat span{font-size:12.5px;display:block;line-height:1.35}}
+:focus-visible{outline:2px solid var(--indigo);outline-offset:3px;border-radius:6px}
+a{text-underline-offset:3px;transition:color .2s,text-decoration-thickness .15s}
+main a:not(.cta){padding-block:1px}main a:not(.cta):hover,footer a:hover,.crumbs a:hover{text-decoration-thickness:2px;color:var(--ink)}
+.cta{transition:transform .15s,background .2s,box-shadow .2s}
+.cta:hover{background:var(--ink);transform:translateY(-1px);box-shadow:0 8px 20px -10px var(--indigo)}
+@media (prefers-color-scheme:dark){.cta:hover{background:#fff;color:#121027}}
+.brand{transition:color .2s}.brand svg{transition:transform .3s cubic-bezier(.16,1,.3,1)}.brand:hover svg{transform:rotate(-8deg) scale(1.06)}
+.list a{border-radius:12px;transition:background .2s,padding .2s}
+.list a:hover{background:var(--card);padding-inline:14px}
+.list a b{transition:transform .2s}.list a:hover b{transform:translateX(-2px)}
+footer a,.crumbs a{display:inline-block;padding:3px 0}
+.contact a{padding:6px 0}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}::view-transition-old(root),::view-transition-new(root){animation:none}.cta:hover,.brand:hover svg,.list a:hover b{transform:none}}
 `
 
 const MARK = `<svg viewBox="0 0 60 68" aria-hidden="true"><path d="M30 2 56 11v22c0 17-11 29-26 33C15 62 4 50 4 33V11z" fill="none" stroke="currentColor" stroke-width="5"/><path d="M14 22 30 29 46 22" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 38 30 45 46 38" fill="none" stroke="#FF5A36" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>`
@@ -98,7 +116,8 @@ function page({ urlPath, title, description, body, jsonld = [], sourceNote = tru
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${url}">
 <meta property="og:type" content="article"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${url}"><meta property="og:site_name" content="Kavach">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="${SITE}/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#eeedf4">
 <link rel="icon" type="image/svg+xml" href="/icons/icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -107,9 +126,10 @@ function page({ urlPath, title, description, body, jsonld = [], sourceNote = tru
 ${jsonld.map((j) => `<script type="application/ld+json">${JSON.stringify(j)}</script>`).join('\n')}
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <div class="wrap">
 <header class="top"><a class="brand" href="/guides">${MARK}kavach</a><a class="cta small" href="/check">Check my claim</a></header>
-<main>
+<main id="main">
 ${body}
 </main>
 <footer>
@@ -182,7 +202,7 @@ function guidePage(g) {
   const label = LABEL[g.key] ?? g.key
   const urlPath = `/guides/${g.slug}`
   const title = `Claim rejected for “${label}”? ${s.won_pct}% won at the Ombudsman`
-  const description = `${s.won_pct}% of ${num(s.total)} published Insurance Ombudsman cases about “${label}” ended with the claim paid in full or in part. The IRDAI rules, real decisions and how to appeal.`
+  const description = `${s.won_pct}% of ${num(s.total)} published Insurance Ombudsman cases about “${label}” were paid in full or part. The IRDAI rules, real decisions and how to appeal.`
   const qas = [
     [`Can I appeal a health claim rejected for “${label}”?`, `Yes. Write to the insurer's grievance cell first, then IRDAI's Bima Bharosa portal, then the Insurance Ombudsman. In ${num(s.total)} published Ombudsman cases on this ground, ${s.won_pct}% ended with the claim paid in full or in part.`],
     [`How often does the insurer win a “${label}” dispute?`, `In ${num(s.dismissed)} of ${num(s.total)} published cases (${Math.round((100 * s.dismissed) / s.total)}%) the Ombudsman upheld the rejection. In ${num(s.partly_allowed)} more, the insurer had to pay part of the claim.`],
@@ -194,7 +214,7 @@ ${crumb.html}
 <h1>Claim rejected for “${esc(label)}”?</h1>
 <p class="lead">${esc(MEANING[g.key] ?? '')}</p>
 
-<div class="stats">
+<div class="stats four">
   <div class="stat hero"><b>${s.won_pct}%</b><span>ended with the claim paid in full or in part</span></div>
   <div class="stat"><b>${num(s.allowed)}</b><span>paid in full</span></div>
   <div class="stat"><b>${num(s.partly_allowed)}</b><span>paid in part</span></div>
@@ -234,7 +254,7 @@ ${qas.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></de
 function indexPage() {
   const urlPath = '/guides'
   const title = 'Health claim rejected in India? Guides by rejection reason'
-  const description = `How ${num(I.overall.total)} Insurance Ombudsman cases ended, by rejection reason: room rent, pre-existing disease, waiting periods, non-disclosure and more. Rules, real decisions and how to appeal.`
+  const description = `How ${num(I.overall.total)} Insurance Ombudsman cases ended, by rejection reason: room rent, pre-existing disease, waiting periods and more.`
   const body = `
 <h1>Claim rejected? Start with the reason.</h1>
 <p class="lead">Across ${num(I.overall.total)} published Insurance Ombudsman cases, <b>${I.overall.won_pct}%</b> ended with the claim paid in full or in part. Pick the reason on your rejection letter to see the rules, real decisions and how to appeal.</p>
@@ -252,7 +272,7 @@ function indexPage() {
 function ombudsmanPage() {
   const urlPath = `/guides/${OMBUDSMAN_SLUG}`
   const title = 'How to file an Insurance Ombudsman complaint (health claims)'
-  const description = 'Step by step: when you can go to the Insurance Ombudsman, the time limit, the Annexure VI-A form, which office to choose and what happens at the hearing. Free, no lawyer needed.'
+  const description = 'When you can go to the Insurance Ombudsman, the time limit, the Annexure VI-A form, which of 18 offices to use and the hearing. Free, no lawyer needed.'
   const offices = JSON.parse(fs.readFileSync(path.join(packs, 'IN.json'), 'utf8')).ombudsman_offices ?? []
   const qas = [
     ['When can I go to the Insurance Ombudsman?', `After you have complained to the insurer and it rejected your complaint, did not reply within ${G.ladder[0].deadline_days} days, or you are not satisfied with its reply.`],
@@ -290,7 +310,7 @@ ${qas.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></de
 function insurerPage(ins) {
   const urlPath = `/insurers/${ins.slug}`
   const title = `${ins.key} claim rejected? How ${num(ins.total)} Ombudsman cases ended`
-  const description = `${ins.won_pct}% of ${num(ins.total)} published Insurance Ombudsman cases against ${ins.key} ended with the claim paid in full or in part. Breakdown by rejection reason and how to appeal.`
+  const description = `${ins.won_pct}% of ${num(ins.total)} published Insurance Ombudsman cases against ${ins.key} were paid in full or part. By rejection reason, and how to appeal.`
   const crumb = crumbs(urlPath, ins.key)
   const body = `
 ${crumb.html}
@@ -307,7 +327,7 @@ ${ins.now_known_as ? `<p class="note">Now known as ${esc(ins.now_known_as)}.</p>
     .map((gr) => {
       const g = G.guides.find((x) => x.key === gr.key)
       const name = esc(LABEL[gr.key] ?? gr.key)
-      const inner = `<span>${name} <span class="note">· ${num(gr.total)} cases · all insurers ${gr.everyone_won_pct}%</span></span><b>${gr.won_pct}%</b>`
+      const inner = `<span>${name} <span class="note meta">· ${num(gr.total)} cases · all insurers ${gr.everyone_won_pct}%</span></span><b>${gr.won_pct}%</b>`
       return `<li>${g ? `<a href="/guides/${g.slug}">${inner}</a>` : `<a>${inner}</a>`}</li>`
     })
     .join('')}</ul>
