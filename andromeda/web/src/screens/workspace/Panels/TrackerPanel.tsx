@@ -218,7 +218,7 @@ export function TrackerPanel({ caseId, kase }: { caseId: string; kase: Case }) {
 
       {ladder.length ? (
         <div className="flex flex-col gap-3">
-          <h3 className="text-xl font-extrabold tracking-tight">{t('tracker.ladder')}</h3>
+          <h2 className="text-xl font-extrabold tracking-tight">{t('tracker.ladder')}</h2>
           {/* The canvas's step cards: the current step filled, finished ones ticked. */}
           <ol className="grid gap-2" style={{ gridTemplateColumns: `repeat(${ladder.length}, minmax(0, 1fr))` }}>
             {ladder.map((s, i) => {
@@ -252,7 +252,7 @@ export function TrackerPanel({ caseId, kase }: { caseId: string; kase: Case }) {
 
       {kase.events?.length ? (
         <div className="flex flex-col gap-3">
-          <h3 className="text-xl font-extrabold tracking-tight">{t('tracker.history')}</h3>
+          <h2 className="text-xl font-extrabold tracking-tight">{t('tracker.history')}</h2>
           <History events={kase.events} />
         </div>
       ) : null}

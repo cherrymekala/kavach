@@ -65,7 +65,7 @@ export function OutcomePanel({ caseId, kase }: { caseId: string; kase: Case }) {
       </ShieldHero>
 
       <div className="flex flex-col gap-3">
-        <h3 className="text-xl font-extrabold tracking-tight">{t('outcome.download')}</h3>
+        <h2 className="text-xl font-extrabold tracking-tight">{t('outcome.download')}</h2>
         <div className="flex flex-wrap gap-2">
           <Button onClick={() => handleDownload(`/cases/${caseId}/letter.pdf`, 'appeal-letter.pdf')}>
             <DownloadIcon className="size-4" aria-hidden />

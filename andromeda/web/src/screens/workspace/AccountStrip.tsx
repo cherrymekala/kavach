@@ -30,7 +30,7 @@ export function AccountStrip() {
             <span className="block truncate text-sm font-semibold text-rail-foreground">
               {phone ?? t('account.placeholder')}
             </span>
-            <span className="block text-xs text-rail-foreground/50">{t('account.signedInAs')}</span>
+            <span className="block text-xs text-rail-foreground/65">{t('account.signedInAs')}</span>
           </span>
           <ChevronUpIcon className="size-4 shrink-0 text-rail-foreground/50" aria-hidden />
         </button>

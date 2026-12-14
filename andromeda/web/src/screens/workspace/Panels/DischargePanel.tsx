@@ -78,7 +78,7 @@ export function DischargePanel({ check }: { check: DischargeCheck }) {
 
       {check.risks.length ? (
         <div className="flex flex-col gap-3">
-          <h3 className="text-xl font-extrabold tracking-tight">{t('discharge.risks', { count: check.risks.length })}</h3>
+          <h2 className="text-xl font-extrabold tracking-tight">{t('discharge.risks', { count: check.risks.length })}</h2>
           {check.risks.map((r, i) => (
             <RiskCard key={`${i}-${r.title}`} risk={r} onSource={setSource} />
           ))}
