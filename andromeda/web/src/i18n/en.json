@@ -715,18 +715,16 @@
     "daysLeft_other": "{{count}} days left.",
     "steps": "How to appeal",
     "stepReply": "They should reply within {{days}} days.",
-    "ctaTitle": "Build my appeal",
     "ctaSub": "Kavach finds the rules and past decisions for your case, writes the appeal letter, fills the official forms and tracks every deadline. Sign in with your phone to save this letter as your case.",
     "cta": "Build my appeal",
     "another": "Check another letter",
     "disclaimer": "General information, not legal advice.",
     "notLetterTitle": "This doesn't look like a rejection letter",
     "notLetterSub": "Upload the letter or email in which your insurer rejected or cut the claim.",
-    "tryAgain": "Try another file",
     "error": "Something went wrong. Please try again.",
     "signIn": "Sign in",
     "myCases": "My cases",
     "saving": "Saving your case and starting the analysis…",
-    "link": "Try it first: check your rejection letter without signing in"
+    "link": "Try it first: check your rejection letter free, without signing in"
   }
 }
