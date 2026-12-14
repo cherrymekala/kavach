@@ -23,7 +23,7 @@ export function Scorecard() {
   const header = (
     <header className="flex items-center gap-2">
       <KavachMark className="h-7 text-ink" />
-      <Link to="/insights" className="font-display text-lg font-extrabold tracking-[-0.05em]">
+      <Link to="/insights" className="font-display text-lg font-extrabold tracking-[-0.05em] transition-opacity hover:opacity-70">
         kavach
       </Link>
       <Link to="/insights" className="ml-auto text-xs font-semibold text-brand">

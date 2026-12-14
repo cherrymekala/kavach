@@ -3,8 +3,12 @@ import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { KavachMark } from '@/components'
 import { useInsights } from '@/api/hooks'
-import type { InsightRow } from '@/api/types'
+import type { InsightRow, Insights as InsightsReport } from '@/api/types'
 import { cn } from '@/lib/cn'
+import inInsights from '../../../../../magellan/packs/IN.insights.json'
+
+// Bundled with this lazy-loaded screen so the page renders without waiting on the API.
+const IN_INSIGHTS = inInsights as unknown as InsightsReport
 
 const fmt = (n: number) => n.toLocaleString('en-IN')
 
@@ -37,14 +41,40 @@ function Bar({ label, row }: { label: string; row: InsightRow }) {
 
 export function Insights() {
   const { t } = useTranslation()
-  const { data, isLoading, error } = useInsights('IN')
+  const { data, isLoading, error } = useInsights('IN', IN_INSIGHTS)
   const [view, setView] = useState<View>('category')
   useEffect(() => {
     document.title = `${t('insights.kicker')} | Kavach`
   }, [t])
 
-  if (isLoading) return <div className="py-16 text-center text-sm text-muted-foreground">{t('common.loading')}</div>
-  if (error || !data) return <div className="py-16 text-center text-sm text-muted-foreground">{t('insights.unavailable')}</div>
+  const top = (
+    <header className="flex items-center gap-2">
+      <KavachMark className="h-7 text-ink" />
+      <Link to="/" className="font-display text-lg font-extrabold tracking-[-0.05em] transition-opacity hover:opacity-70">
+        kavach
+      </Link>
+      <span className="ml-auto text-xs text-muted-foreground">{t('insights.kicker')}</span>
+    </header>
+  )
+  const title = <h1 className="font-display text-[1.45rem] leading-[1.2] sm:text-[1.75rem] sm:leading-[1.15] font-bold tracking-[-0.03em] text-balance">{t('insights.title')}</h1>
+
+  // Keep the page's frame and heading on screen while the numbers load, instead of a blank page.
+  if (isLoading || error || !data)
+    return (
+      <div className="mx-auto flex w-full max-w-3xl flex-col gap-6 px-4 py-8">
+        {top}
+        <section className="flex flex-col gap-2">{title}</section>
+        {isLoading ? (
+          <div className="grid gap-3 sm:grid-cols-3" aria-busy="true" aria-label={t('common.loading')}>
+            {[0, 1, 2].map((i) => (
+              <div key={i} className="h-24 animate-pulse rounded-[20px] bg-card motion-reduce:animate-none" />
+            ))}
+          </div>
+        ) : (
+          <p className="py-8 text-sm text-muted-foreground">{t('insights.unavailable')}</p>
+        )}
+      </div>
+    )
 
   const rows = { category: data.by_category, year: data.by_year }[view]
   // Grounds are always translated (the headline cards show grounds whatever tab is open).
@@ -58,16 +88,12 @@ export function Insights() {
 
   return (
     <div className="mx-auto flex w-full max-w-3xl flex-col gap-6 px-4 py-8">
-      <header className="flex items-center gap-2">
-        <KavachMark className="h-7 text-ink" />
-        <Link to="/" className="font-display text-lg font-extrabold tracking-[-0.05em]">
-          kavach
-        </Link>
-        <span className="ml-auto text-xs text-muted-foreground">{t('insights.kicker')}</span>
-      </header>
+      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-background">{t('common.skipToContent')}</a>
+      {top}
+      <span id="main" tabIndex={-1} className="sr-only" />
 
       <section className="flex flex-col gap-2">
-        <h1 className="text-2xl font-extrabold text-balance">{t('insights.title')}</h1>
+        {title}
         <p className="text-sm text-muted-foreground">
           {t('insights.sub', { total: data.overall.total.toLocaleString('en-IN'), from: data.period.from, to: data.period.to })}
         </p>
@@ -105,7 +131,7 @@ export function Insights() {
                 role="tab"
                 aria-selected={view === v}
                 onClick={() => setView(v)}
-                className={cn('h-9 rounded-full px-3', view === v ? 'bg-card font-semibold shadow-sm' : 'text-muted-foreground')}
+                className={cn('h-9 rounded-full px-3 transition-colors', view === v ? 'bg-card font-semibold shadow-sm' : 'text-muted-foreground hover:bg-card/60 hover:text-foreground')}
               >
                 {t(`insights.by.${v}`)}
               </button>
@@ -156,7 +182,7 @@ export function Insights() {
               <li key={c.slug}>
                 <Link
                   to={`/insights/insurer/${c.slug}`}
-                  className="flex items-center justify-between gap-3 rounded-[20px] bg-card p-4 transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-ring"
+                  className="group flex items-center justify-between gap-3 rounded-[20px] bg-card p-4 transition hover:-translate-y-0.5 hover:bg-accent hover:shadow-[0_12px_24px_-18px_var(--color-brand)] focus-visible:outline-2 focus-visible:outline-ring motion-reduce:transform-none"
                 >
                   <span className="min-w-0">
                     <span className="block truncate font-bold">{c.key}</span>
@@ -170,7 +196,7 @@ export function Insights() {
         </section>
       ) : null}
 
-      <a href="/guides" className="self-start rounded-full bg-primary px-5 py-3 text-sm font-bold text-primary-foreground">{t('guides.link')}</a>
+      <a href="/guides" className="self-start rounded-full bg-primary px-5 py-3 text-sm font-bold text-primary-foreground transition hover:-translate-y-0.5 hover:bg-ink hover:text-background motion-reduce:transform-none">{t('guides.link')}</a>
 
       <p className="text-xs text-muted-foreground">
         {data.source}. {data.note}

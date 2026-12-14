@@ -64,11 +64,11 @@ export function Check() {
 
   const header = (
     <header className="flex items-center justify-between gap-3 py-4">
-      <a href="/guides" className="flex items-center gap-2 font-display text-xl font-extrabold tracking-[-0.04em]">
+      <a href="/guides" className="flex items-center gap-2 font-display text-xl font-extrabold tracking-[-0.04em] transition-opacity hover:opacity-70">
         <KavachMark animate={false} className="h-7 text-brand" />
         kavach
       </a>
-      <Link to={user ? '/app' : '/'} className="text-sm font-bold text-brand underline">
+      <Link to={user ? '/app' : '/'} className="inline-flex min-h-11 items-center text-sm font-bold text-brand underline underline-offset-4 transition-[text-decoration-thickness] hover:decoration-2 sm:min-h-8">
         {user ? t('check.myCases') : t('check.signIn')}
       </Link>
     </header>
@@ -76,8 +76,10 @@ export function Check() {
 
   return (
     <div className="min-h-dvh bg-background text-foreground">
+      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-background">{t('common.skipToContent')}</a>
       <div className="mx-auto flex w-full max-w-xl flex-col gap-6 px-4 pb-16">
         {header}
+        <span id="main" tabIndex={-1} className="sr-only" />
         {busy ? (
           <div className="flex flex-col items-center gap-5 py-16 text-center" aria-live="polite">
             <KavachPlates size={160} formed={1} />
@@ -101,7 +103,7 @@ export function Check() {
                   role="radio"
                   aria-checked={country === c.code}
                   onClick={() => setCountry(c.code)}
-                  className={cn('rounded-full px-4 py-2 text-sm font-semibold', country === c.code ? 'bg-primary text-primary-foreground' : 'text-muted-foreground')}
+                  className={cn('min-h-11 rounded-full px-4 py-2 text-sm font-semibold transition-colors sm:min-h-0', country === c.code ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:bg-accent hover:text-foreground')}
                 >
                   {t(`check.countries.${c.key}`)}
                 </button>
@@ -120,7 +122,7 @@ export function Check() {
                 </Button>
               </div>
             ) : (
-              <label className="flex cursor-pointer flex-col items-center gap-3 rounded-[24px] border-2 border-dashed border-line bg-surface px-6 py-10 text-center transition-colors hover:border-brand">
+              <label className="flex cursor-pointer flex-col items-center gap-3 rounded-[24px] border-2 border-dashed border-line bg-surface px-6 py-10 text-center transition-colors hover:border-brand focus-within:border-brand focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2">
                 <span className="grid size-14 place-items-center rounded-full bg-accent text-brand">
                   <UploadIcon className="size-6" aria-hidden />
                 </span>
@@ -138,7 +140,7 @@ export function Check() {
                 />
               </label>
             )}
-            <button type="button" className="flex items-center gap-2 self-start text-sm font-semibold text-brand" onClick={() => setPasting((v) => !v)}>
+            <button type="button" className="flex min-h-11 items-center gap-2 self-start text-sm font-semibold text-brand underline-offset-4 hover:underline sm:min-h-8" onClick={() => setPasting((v) => !v)}>
               {pasting ? <UploadIcon className="size-4" aria-hidden /> : <ClipboardPasteIcon className="size-4" aria-hidden />}
               {pasting ? t('check.uploadInstead') : t('check.pasteInstead')}
             </button>
