@@ -26,7 +26,7 @@ export function LanguageSwitcher({ languages = SUPPORTED_LANGUAGES }: LanguageSw
   return (
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild>
-        <Button variant="ghost" size="icon" aria-label={t('common.language')} title={t('common.language')}>
+        <Button variant="ghost" size="icon" className="size-11 sm:size-9" aria-label={t('common.language')} title={t('common.language')}>
           <LanguagesIcon className="size-5" />
         </Button>
       </PopoverTrigger>

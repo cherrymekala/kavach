@@ -96,7 +96,7 @@ export function NewClaim() {
             onClick={() => setKind(k)}
             aria-pressed={kind === k}
             className={cn(
-              'rounded-full px-3 py-1 text-sm font-semibold',
+              'min-h-11 rounded-full px-3 py-1 text-sm font-semibold sm:min-h-0',
               kind === k ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:text-foreground',
             )}
           >
@@ -105,7 +105,7 @@ export function NewClaim() {
         ))}
       </div>
 
-      <div className="flex items-center gap-1 rounded-full border border-line bg-surface p-0.5" role="group" aria-label="Country">
+      <div className="flex items-center gap-1 rounded-full border border-line bg-surface p-0.5" role="group" aria-label={t('check.country')}>
         {COUNTRIES.map((c) => (
           <button
             key={c.code}
@@ -113,7 +113,7 @@ export function NewClaim() {
             onClick={() => setCountry(c.code)}
             aria-pressed={country === c.code}
             className={cn(
-              'rounded-full px-3 py-1 text-sm font-semibold',
+              'min-h-11 rounded-full px-3 py-1 text-sm font-semibold sm:min-h-0',
               country === c.code ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:text-foreground',
             )}
           >
@@ -124,7 +124,7 @@ export function NewClaim() {
 
       <form
         onSubmit={onSubmit}
-        className="flex w-full max-w-xl items-center gap-1 rounded-full border border-line bg-surface p-2 shadow-sm"
+        className="flex w-full max-w-xl items-center gap-1 rounded-full border border-line bg-surface p-1.5 shadow-sm sm:p-2"
       >
         <input
           ref={fileRef}
@@ -141,20 +141,10 @@ export function NewClaim() {
           type="button"
           variant="ghost"
           size="icon"
-          disabled={busy}
-          onClick={() => begin(async () => {}, '?voice=1')}
-          className="rounded-full"
-          aria-label={t('workspace.composer.mic')}
-          title={t('workspace.composer.mic')}
-        >
-          <MicIcon className="size-5" />
-        </Button>
-        <Button
-          type="button"
-          variant="ghost"
-          size="icon"
-          className="rounded-full"
+          className="size-11 rounded-full sm:size-9"
           aria-label={t('workspace.composer.attach')}
+          title={t('workspace.composer.attach')}
+          disabled={busy}
           onClick={() => fileRef.current?.click()}
         >
           <PaperclipIcon className="size-5" />
@@ -162,13 +152,13 @@ export function NewClaim() {
         <Input
           value={text}
           onChange={(e) => setText(e.target.value)}
-          placeholder={t('workspace.composer.placeholder')}
+          placeholder={t('workspace.composer.placeholderNew')}
           className="h-9 flex-1 border-0 bg-transparent px-2 shadow-none focus-visible:ring-0 dark:bg-transparent"
         />
         <Button
           type="submit"
           size="icon"
-          className="rounded-full"
+          className="size-11 rounded-full sm:size-9"
           disabled={!text.trim() || busy}
           loading={busy}
           aria-label={t('workspace.composer.send')}
