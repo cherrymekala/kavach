@@ -52,9 +52,9 @@ const CSS = `
 :root{--bg:#eeedf4;--card:#fff;--ink:#121027;--muted:#5d5a78;--line:#dddbe8;--indigo:#3b2bd9;--soft:#e4e1fb;--verm:#ff5a36;--mint:#12805c}
 @media (prefers-color-scheme:dark){:root{--bg:#0f0e1a;--card:#1a1829;--ink:#ecebf5;--muted:#a9a6c2;--line:#2c2a40;--indigo:#8f85ff;--soft:#26224a;--verm:#ff7a5c;--mint:#3cc79c}}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Manrope,system-ui,sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Manrope,system-ui,sans-serif}
 a{color:var(--indigo)}
-.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+.wrap{max-width:680px;margin:0 auto;padding:0 16px}
 header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0}
 .brand{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);font:800 22px Unbounded,system-ui,sans-serif;letter-spacing:-.04em}
 .brand svg{height:28px}
@@ -62,7 +62,7 @@ header.top{display:flex;align-items:center;justify-content:space-between;gap:12p
 .cta.small{padding:8px 16px;font-size:14px}
 h1{font:700 clamp(28px,6vw,42px)/1.12 Unbounded,system-ui,sans-serif;letter-spacing:-.035em;margin:24px 0 12px}
 h2{font:700 22px/1.25 Unbounded,system-ui,sans-serif;letter-spacing:-.03em;margin:40px 0 12px}
-h3{font-size:17px;margin:0 0 6px}
+h3{font-size:18px;margin:0 0 6px}
 .lead{font-size:18px;color:var(--muted)}
 .card{background:var(--card);border-radius:22px;padding:20px;margin:12px 0;border:1px solid var(--line)}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
@@ -73,7 +73,7 @@ h3{font-size:17px;margin:0 0 6px}
 blockquote{margin:8px 0 0;padding:12px 16px;border-left:4px solid var(--indigo);background:var(--soft);border-radius:0 14px 14px 0}
 .ref{font-size:13px;color:var(--muted)}
 .pill{display:inline-block;font-size:12px;font-weight:800;border-radius:999px;padding:3px 10px;margin-bottom:6px}
-.pill.allowed,.pill.partly_allowed{background:#dff5ec;color:var(--mint)}.pill.dismissed{background:#ffe6df;color:#b8381a}
+.pill.allowed,.pill.partly_allowed{background:#dff5ec;color:#0f7553}.pill.dismissed{background:#ffe6df;color:#b8381a}
 ol.steps{padding-left:20px}ol.steps li{margin:8px 0}
 .list{list-style:none;padding:0;margin:0}.list li{border-bottom:1px solid var(--line)}.list a{display:flex;justify-content:space-between;gap:12px;padding:14px 4px;text-decoration:none;color:var(--ink)}.list b{color:var(--indigo)}
 details{border-bottom:1px solid var(--line);padding:12px 0}summary{font-weight:700;cursor:pointer}

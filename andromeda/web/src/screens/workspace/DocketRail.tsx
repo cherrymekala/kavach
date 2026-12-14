@@ -68,11 +68,11 @@ function CaseList() {
         </button>
       </div>
 
-      <p className="px-4 pt-6 text-xs font-medium text-rail-foreground/50">{t('workspace.yourCases')}</p>
+      <p className="px-4 pt-6 text-xs font-medium text-rail-foreground/65">{t('workspace.yourCases')}</p>
 
       <nav className="mt-2 min-h-0 flex-1 overflow-y-auto px-2 pb-4">
         {error ? (
-          <p className="px-2 text-xs text-rail-foreground/60">{t('workspace.loadError')}</p>
+          <p className="px-2 text-xs text-rail-foreground/65">{t('workspace.loadError')}</p>
         ) : cases.length ? (
           <ul className="flex flex-col gap-0.5">
             {cases.map((c) => {
@@ -113,7 +113,7 @@ function CaseList() {
             })}
           </ul>
         ) : (
-          <p className="px-2 text-xs text-rail-foreground/50">{t('workspace.noCases')}</p>
+          <p className="px-2 text-xs text-rail-foreground/65">{t('workspace.noCases')}</p>
         )}
       </nav>
 

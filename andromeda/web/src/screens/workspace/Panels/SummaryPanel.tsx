@@ -72,7 +72,7 @@ export function SummaryPanel({ kase, onNext }: { kase: Case; onNext?: () => void
       </ShieldHero>
 
       <div className="flex flex-col gap-3 rounded-[24px] bg-card p-5">
-        <h3 className="text-base font-extrabold tracking-tight">{t('summary.reason')}</h3>
+        <h2 className="text-base font-extrabold tracking-tight">{t('summary.reason')}</h2>
         <blockquote className="rounded-2xl bg-muted/70 p-4 text-[15px] leading-relaxed">
           “{facts.rejection_reason || t('summary.noReason')}”
           {facts.cited_clause || facts.rejection_code ? (
@@ -103,7 +103,7 @@ export function SummaryPanel({ kase, onNext }: { kase: Case; onNext?: () => void
 
       {timeline.length ? (
         <div className="flex flex-col gap-4">
-          <h3 className="text-xl font-extrabold tracking-tight">{t('summary.timeline')}</h3>
+          <h2 className="text-xl font-extrabold tracking-tight">{t('summary.timeline')}</h2>
           <ol className="flex flex-col rounded-[24px] bg-card p-5">
             {timeline.map((r, i) => (
               <li key={r.key} className="relative flex items-baseline justify-between gap-4 pb-5 pl-6 last:pb-0">
@@ -129,7 +129,7 @@ export function SummaryPanel({ kase, onNext }: { kase: Case; onNext?: () => void
 
       {rows.length ? (
         <div className="flex flex-col gap-2">
-          <h3 className="text-xl font-extrabold tracking-tight">{t('summary.details')}</h3>
+          <h2 className="text-xl font-extrabold tracking-tight">{t('summary.details')}</h2>
           <dl className="flex flex-col rounded-[24px] bg-card px-5 py-2">
             {rows.map((r) => (
               <Row key={r.key} label={r.key} value={r.value} />
@@ -140,7 +140,7 @@ export function SummaryPanel({ kase, onNext }: { kase: Case; onNext?: () => void
 
       {warnings.length ? (
         <div className="flex flex-col gap-2">
-          <h3 className="text-xl font-extrabold tracking-tight">{t('summary.check')}</h3>
+          <h2 className="text-xl font-extrabold tracking-tight">{t('summary.check')}</h2>
           <div className="flex flex-col gap-2">
             {warnings.map((d) => (
               <FileTile key={d.id} filename={d.filename} docType={d.doc_type} pages={d.pages} warning={d.warning} />
