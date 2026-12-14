@@ -26,6 +26,8 @@ function CaseList() {
   const { t } = useTranslation()
   const { data, error } = useCases()
   const cases = data ?? []
+  // The country tag only helps when cases span more than one country.
+  const mixedCountries = new Set(cases.map((c) => c.country)).size > 1
 
   function title(c: CaseSummary): string {
     return c.title || c.insurer || t('workspace.untitled')
@@ -60,7 +62,7 @@ function CaseList() {
         <button
           type="button"
           onClick={() => navigate('/join')}
-          className="mt-2 w-full text-center text-xs font-semibold text-rail-foreground/70 hover:text-rail-foreground hover:underline"
+          className="mt-1 min-h-11 w-full text-center text-xs font-semibold text-rail-foreground/70 hover:text-rail-foreground hover:underline"
         >
           {t('share.joinLink')}
         </button>
@@ -87,16 +89,19 @@ function CaseList() {
                     )}
                   >
                     <span className="flex items-center gap-2">
-                      <span className={cn('size-1.5 shrink-0 rounded-full', DOT[c.status] ?? 'bg-rail-foreground/30')} />
+                      <span className={cn('size-1.5 shrink-0 rounded-full', DOT[c.status] ?? 'bg-rail-foreground/30')} aria-hidden />
+                      <span className="sr-only">{t(`workspace.status.${c.status}`, { defaultValue: c.status })}:</span>
                       <span className="min-w-0 flex-1 truncate text-sm font-semibold text-rail-foreground">{title(c)}</span>
                       {c.role === 'helper' ? (
                         <span className="shrink-0 rounded-full bg-accent px-2 py-px text-[10px] font-bold text-accent-foreground">
                           {t('share.sharedBadge')}
                         </span>
                       ) : null}
-                      <span className="shrink-0 rounded-full bg-rail-foreground/10 px-2 py-px text-[10px] font-semibold text-rail-foreground/80">
-                        {c.country}
-                      </span>
+                      {mixedCountries ? (
+                        <span className="shrink-0 rounded-full bg-rail-foreground/10 px-2 py-px text-[10px] font-semibold text-rail-foreground/80">
+                          {c.country}
+                        </span>
+                      ) : null}
                     </span>
                     <span className="flex items-center gap-2 pl-3.5 text-xs text-rail-foreground/65">
                       <span className="min-w-0 flex-1 truncate">{lastLine(c)}</span>
@@ -121,6 +126,7 @@ function CaseList() {
 
 export function DocketRail() {
   const [open, setOpen] = useState(false)
+  const { t } = useTranslation()
 
   return (
     <>
@@ -134,8 +140,8 @@ export function DocketRail() {
         <button
           type="button"
           onClick={() => setOpen(true)}
-          aria-label="Open cases"
-          className="grid size-9 place-items-center rounded-md hover:bg-muted"
+          aria-label={t('workspace.yourCases')}
+          className="grid size-11 place-items-center rounded-md hover:bg-muted"
         >
           <MenuIcon className="size-5" aria-hidden />
         </button>
@@ -145,7 +151,7 @@ export function DocketRail() {
 
       <Sheet open={open} onOpenChange={setOpen}>
         <SheetContent side="left" className="w-72 bg-rail p-0">
-          <SheetTitle className="sr-only">Your cases</SheetTitle>
+          <SheetTitle className="sr-only">{t('workspace.yourCases')}</SheetTitle>
           <CaseList />
         </SheetContent>
       </Sheet>

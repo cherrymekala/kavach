@@ -423,8 +423,8 @@
       "heroTitle": "Fight the rejection",
       "heroSub": "Attach your rejection letter, policy and discharge summary — or describe what happened.",
       "placeholder": "Ask about your case, or describe what happened…",
+      "placeholderNew": "Describe what happened…",
       "attach": "Attach a file",
-      "mic": "Voice input is coming soon",
       "send": "Send"
     },
     "files": "Files",

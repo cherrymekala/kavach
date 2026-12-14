@@ -92,24 +92,28 @@ export function Composer({ caseId, kase, variant = 'dock', className }: Composer
           e.target.value = ''
         }}
       />
+      {/* The hero shows a labelled "Tell us by voice" button instead. */}
+      {variant === 'hero' ? null : (
+        <Button
+          type="button"
+          variant="ghost"
+          size="icon"
+          className="size-11 rounded-full sm:size-9"
+          disabled={!canSpeak}
+          onClick={() => setVoiceOpen(true)}
+          aria-label={t('voice.start')}
+          title={t('voice.start')}
+        >
+          <MicIcon className="size-5" />
+        </Button>
+      )}
       <Button
         type="button"
         variant="ghost"
         size="icon"
-        className="rounded-full"
-        disabled={!canSpeak}
-        onClick={() => setVoiceOpen(true)}
-        aria-label={t('workspace.composer.mic')}
-        title={t('workspace.composer.mic')}
-      >
-        <MicIcon className="size-5" />
-      </Button>
-      <Button
-        type="button"
-        variant="ghost"
-        size="icon"
-        className="rounded-full"
+        className="size-11 rounded-full sm:size-9"
         aria-label={t('workspace.composer.attach')}
+        title={t('workspace.composer.attach')}
         onClick={() => fileRef.current?.click()}
       >
         <PaperclipIcon className="size-5" />
@@ -123,7 +127,7 @@ export function Composer({ caseId, kase, variant = 'dock', className }: Composer
       <Button
         type="submit"
         size="icon"
-        className="rounded-full"
+        className="size-11 rounded-full sm:size-9"
         disabled={!text.trim() || busy}
         loading={ask.isPending}
         aria-label={t('workspace.composer.send')}
