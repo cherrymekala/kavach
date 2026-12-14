@@ -216,7 +216,7 @@ ${ladderHtml()}
 
 <div class="band">
   <h2 style="margin-top:0">Check your own rejection</h2>
-  <p>Upload your rejection letter and policy. Kavach finds the rules and past decisions that apply to your case, writes the appeal and fills the forms.</p>
+  <p>Upload your rejection letter and policy. Kavach finds the rules and past decisions that apply to your case, writes the appeal and fills the forms. Checking your letter is free and needs no sign-up.</p>
   <a class="cta" href="/check">Check my claim</a>
 </div>
 
@@ -281,7 +281,7 @@ ${offices.map((o) => `<div class="card"><h3>${esc(o.centre)}</h3><p style="margi
 <p class="note">Office details from cioins.co.in. Check the Council for Insurance Ombudsmen website before sending, as addresses can change.</p>
 <h2>The hearing</h2>
 <p>The Ombudsman hears both sides, in person or by video. Keep your answers short and stick to dates and documents. Kavach lets you rehearse it with a live AI Ombudsman and insurer's representative.</p>
-<div class="band"><h2 style="margin-top:0">Let Kavach fill the form</h2><p>Upload your rejection letter and policy. Kavach writes your appeal, fills the Annexure VI-A form and picks the right office from your address.</p><a class="cta" href="/check">Check my claim</a></div>
+<div class="band"><h2 style="margin-top:0">Let Kavach fill the form</h2><p>Upload your rejection letter and policy. Kavach writes your appeal, fills the Annexure VI-A form and picks the right office from your address. Checking your letter is free and needs no sign-up.</p><a class="cta" href="/check">Check my claim</a></div>
 <h2>Common questions</h2>
 ${qas.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}`
   return { urlPath, html: page({ urlPath, title, description, body, jsonld: [article(urlPath, title, description), faq(qas), crumb.data] }) }
@@ -313,7 +313,7 @@ ${ins.now_known_as ? `<p class="note">Now known as ${esc(ins.now_known_as)}.</p>
     .join('')}</ul>
 <h2>How to appeal</h2>
 ${ladderHtml()}
-<div class="band"><h2 style="margin-top:0">Rejected by ${esc(ins.key)}?</h2><p>Kavach reads your rejection letter and policy, finds the rules and past decisions that apply, and writes your appeal.</p><a class="cta" href="/check">Check my claim</a></div>`
+<div class="band"><h2 style="margin-top:0">Rejected by ${esc(ins.key)}?</h2><p>Kavach reads your rejection letter and policy, finds the rules and past decisions that apply, and writes your appeal. Checking your letter is free and needs no sign-up.</p><a class="cta" href="/check">Check my claim</a></div>`
   return { urlPath, html: page({ urlPath, title, description, body, jsonld: [article(urlPath, title, description), crumb.data] }) }
 }
 
@@ -353,6 +353,8 @@ fs.writeFileSync(
 > Kavach helps patients appeal rejected health-insurance claims in India, Singapore and Malaysia. It reads the rejection letter and policy, finds the regulations and past Ombudsman decisions that apply, writes the appeal, fills the official forms, rehearses the hearing and tracks deadlines. General information, not legal advice.
 
 Key fact: in ${num(I.overall.total)} published Insurance Ombudsman health cases in India (${I.period.from}–${I.period.to}), ${I.overall.won_pct}% ended with the claim paid in full or in part. Complaints to the Ombudsman are free.
+
+Cost: checking a rejection letter on Kavach is free and needs no sign-up (${SITE}/check). It returns the rejection reason in plain words, how similar Ombudsman cases ended, the deadline and where to appeal.
 
 ## Guides by rejection reason (India)
 ${G.guides.map((g) => `- [${LABEL[g.key] ?? g.key}](${SITE}/guides/${g.slug}): ${g.stats.won_pct}% of ${g.stats.total} Ombudsman cases ended with the claim paid in full or in part`).join('\n')}

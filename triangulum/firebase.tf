@@ -44,6 +44,12 @@ resource "google_identity_platform_config" "auth" {
   project = var.project_id
   sign_in {
     allow_duplicate_emails = false
+    # Email sign-in is off. Stated explicitly because the API returns this block and Terraform
+    # would otherwise show a change on every plan.
+    email {
+      enabled           = false
+      password_required = false
+    }
     phone_number {
       enabled            = true
       test_phone_numbers = var.auth_test_phone_numbers
@@ -55,6 +61,9 @@ resource "google_identity_platform_config" "auth" {
     allowlist_only {
       allowed_regions = ["IN", "SG", "MY"]
     }
+  }
+  multi_tenant {
+    allow_tenants = false
   }
   authorized_domains = [
     "localhost",
